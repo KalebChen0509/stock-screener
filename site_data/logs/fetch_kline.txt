@@ -1,0 +1,62 @@
+2026-12-05 03:52:45,133 INFO screener: kline tickers: 6641 (priority 6477)
+2026-12-05 03:52:49,366 WARNING yfinance: Crumb fetch rate-limited (HTTP 429), continuing without crumb
+2026-12-05 03:52:52,557 INFO screener: kline 1d 150/6476
+2026-12-05 03:52:56,953 INFO screener: kline 1d 300/6476
+2026-12-05 03:53:01,092 INFO screener: kline 1d 450/6476
+2026-12-05 03:53:05,400 INFO screener: kline 1d 600/6476
+2026-12-05 03:53:09,566 INFO screener: kline 1d 750/6476
+2026-12-05 03:53:13,793 INFO screener: kline 1d 900/6476
+2026-12-05 03:53:17,970 INFO screener: kline 1d 1050/6476
+2026-12-05 03:53:22,077 INFO screener: kline 1d 1200/6476
+2026-12-05 03:53:26,240 INFO screener: kline 1d 1350/6476
+2026-12-05 03:53:30,386 INFO screener: kline 1d 1500/6476
+2026-12-05 03:53:34,511 INFO screener: kline 1d 1650/6476
+2026-12-05 03:53:38,564 INFO screener: kline 1d 1800/6476
+2026-12-05 03:53:42,588 INFO screener: kline 1d 1950/6476
+2026-12-05 03:53:46,689 INFO screener: kline 1d 2100/6476
+2026-12-05 03:53:50,779 INFO screener: kline 1d 2250/6476
+2026-12-05 03:53:53,789 ERROR yfinance: $UTZ: possibly delisted; no price data found  (1d 2026-11-25 -> 2026-12-04)
+2026-12-05 03:53:54,541 ERROR yfinance: 
+1 Failed download:
+2026-12-05 03:53:54,541 ERROR yfinance: ['UTZ']: possibly delisted; no price data found  (1d 2026-11-25 -> 2026-12-04)
+2026-12-05 03:53:54,739 INFO screener: kline 1d 2400/6476
+2026-12-05 03:53:58,771 INFO screener: kline 1d 2550/6476
+2026-12-05 03:54:02,833 INFO screener: kline 1d 2700/6476
+2026-12-05 03:54:06,821 INFO screener: kline 1d 2850/6476
+2026-12-05 03:54:10,849 INFO screener: kline 1d 3000/6476
+2026-12-05 03:54:14,851 INFO screener: kline 1d 3150/6476
+2026-12-05 03:54:18,978 INFO screener: kline 1d 3300/6476
+2026-12-05 03:54:22,949 INFO screener: kline 1d 3450/6476
+2026-12-05 03:54:26,968 INFO screener: kline 1d 3600/6476
+2026-12-05 03:54:30,925 INFO screener: kline 1d 3750/6476
+2026-12-05 03:54:34,880 INFO screener: kline 1d 3900/6476
+2026-12-05 03:54:39,014 INFO screener: kline 1d 4050/6476
+2026-12-05 03:54:42,990 INFO screener: kline 1d 4200/6476
+2026-12-05 03:54:46,930 INFO screener: kline 1d 4350/6476
+2026-12-05 03:54:50,790 INFO screener: kline 1d 4500/6476
+2026-12-05 03:54:53,319 ERROR yfinance: $IPFX: possibly delisted; no price data found  (1d 2026-11-25 -> 2026-12-04)
+2026-12-05 03:54:54,457 ERROR yfinance: 
+1 Failed download:
+2026-12-05 03:54:54,457 ERROR yfinance: ['IPFX']: possibly delisted; no price data found  (1d 2026-11-25 -> 2026-12-04)
+2026-12-05 03:54:54,649 INFO screener: kline 1d 4650/6476
+2026-12-05 03:54:58,610 INFO screener: kline 1d 4800/6476
+2026-12-05 03:55:02,641 INFO screener: kline 1d 4950/6476
+2026-12-05 03:55:06,634 INFO screener: kline 1d 5100/6476
+2026-12-05 03:55:10,555 INFO screener: kline 1d 5250/6476
+2026-12-05 03:55:14,417 INFO screener: kline 1d 5400/6476
+2026-12-05 03:55:18,319 INFO screener: kline 1d 5550/6476
+2026-12-05 03:55:22,137 INFO screener: kline 1d 5700/6476
+2026-12-05 03:55:26,039 INFO screener: kline 1d 5850/6476
+2026-12-05 03:55:29,995 INFO screener: kline 1d 6000/6476
+2026-12-05 03:55:33,796 INFO screener: kline 1d 6150/6476
+2026-12-05 03:55:37,673 INFO screener: kline 1d 6300/6476
+2026-12-05 03:55:41,550 INFO screener: kline 1d 6450/6476
+2026-12-05 03:55:43,017 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-05 03:55:43,152 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-12-05 03:55:43,200 ERROR yfinance: $1589.TW: possibly delisted; no timezone found
+2026-12-05 03:55:43,258 ERROR yfinance: 
+1 Failed download:
+2026-12-05 03:55:43,258 ERROR yfinance: ['1589.TW']: possibly delisted; no timezone found
+2026-12-05 03:55:43,294 INFO screener: kline 1d 6476/6476
+2026-12-05 06:26:26,079 INFO screener: kline: {'tickers': 6641, 'with_daily': 6492, 'backfilled': 0, 'remaining': 165, 'refetched_splits': []}
+2026-12-05 06:27:26,116 INFO screener: kline site files: {'tw': 1989, 'us': 4438, 'etf': 43, 'idx': 6}

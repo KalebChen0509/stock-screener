@@ -1,0 +1,8 @@
+2026-12-05 03:43:26,584 INFO screener: TW universe: 2154 common stocks
+2026-12-05 03:43:26,584 INFO screener: FinMind budget: 500 calls (fundamentals 499, month revenue reserve 0)
+2026-12-05 03:43:27,112 INFO screener: TW delisted since 2016-01-01: 145 stocks (prices fetched now 0, with prices 145, waiting for retry 0, code reused 0)
+2026-12-05 03:43:27,438 INFO screener: TW fundamentals: 0 stocks need update (expected latest 2026-09-30)
+2026-12-05 03:43:27,440 INFO screener: TW fundamentals updated: 0 stocks, 2 API calls
+2026-12-05 03:43:31,806 INFO screener: month revenue OpenAPI: 1989 rows (2026-10-31)
+2026-12-05 03:43:33,791 INFO screener: month revenue backfill: {'have': 2197, 'total': 2197, 'done_now': 0}
+2026-12-05 03:43:33,795 INFO screener: TW backfill progress: {'have': 2154, 'total': 2154}

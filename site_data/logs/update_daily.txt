@@ -1,0 +1,60 @@
+2026-12-05 06:27:48,285 INFO screener: tw panel: 112283 rows, 2110 companies
+2026-12-05 06:28:08,454 INFO screener: us panel: 185683 rows, 4438 companies
+/home/runner/work/stock-screener/stock-screener/screener/events.py:98: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  np.where(new["text"].str.contains(TW_WARN), "warn", "info"))
+2026-12-05 06:28:14,126 INFO screener: TW events: +177 (total 1484)
+2026-12-05 06:28:28,350 INFO screener: TW pledge ratios: 1986 companies
+2026-12-05 06:28:30,865 INFO screener: cycle phase: {'tw': '擴張', 'us': '擴張'}
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:87: RuntimeWarning: Mean of empty slice
+  xc = x - np.nanmean(x, axis=0)
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:88: RuntimeWarning: Mean of empty slice
+  mc = m - np.nanmean(m, axis=0)
+2026-12-05 06:28:31,680 INFO screener: tw: 1989 with data, 15 passed
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:87: RuntimeWarning: Mean of empty slice
+  xc = x - np.nanmean(x, axis=0)
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:88: RuntimeWarning: Mean of empty slice
+  mc = m - np.nanmean(m, axis=0)
+2026-12-05 06:28:33,728 INFO screener: us: 4395 with data, 3 passed
+2026-12-05 06:29:22,464 INFO screener: daily (backtest): fetching 97 tickers
+2026-12-05 06:29:24,522 INFO screener: daily (backtest) 97/97
+2026-12-05 06:29:29,328 INFO screener: paper: {'成長動能（單檔上限 10%）': -0.0957, '成長動能（上限 10%）＋月底檢查停損': -0.0733, '大盤一半＋成長動能一半': -0.0665, '核心＋衛星（動能＋財報驚喜 10 檔，衛星 30%）': -0.051, '只買 ETF（VT50＋0050 25＋SPY 25）': -0.0382, '目前版（買進價停損15%）': -0.0479}
+2026-12-05 06:29:53,510 INFO screener: daily (backtest): fetching 25 tickers
+2026-12-05 06:29:54,110 INFO screener: daily (backtest) 25/25
+2026-12-05 06:29:55,122 INFO screener: earnings: coverage tw 90 us 129, new events 5, notify 6, SEC calls 129
+2026-12-05 06:29:55,860 INFO screener: notify result {'line': False, 'email': True}
+2026-12-05 06:29:56,436 INFO screener: earnings notify {'line': False, 'email': True}
+
+【台股季報：財報後漲跌】
+・2884 玉山金｜金控（玉山銀行）
+    2026Q3 季報（12/04 抓到）；財報後 +1.8%（0050 -2.8%，相對 +4.6%）；營收年增 +13.7%、淨利年增 -46.4%、單季 EPS 0.36
+・2880 華南金｜金控（華南銀行）
+    2026Q3 季報（12/04 抓到）；財報後 +0.8%（0050 -2.8%，相對 +3.7%）；營收年增 +6.9%、淨利年增 -19.8%、單季 EPS 0.73
+・2892 第一金｜金控（第一銀行）
+    2026Q3 季報（12/04 抓到）；財報後 +0.3%（0050 -2.8%，相對 +3.1%）；營收年增 +0.5%、淨利年增 -60.7%、單季 EPS 0.53
+・2887 台新新光金｜金控（台新銀行、新光人壽）
+    2026Q3 季報（12/04 抓到）；財報後 -1.2%（0050 -2.8%，相對 +1.6%）；營收年增 +5.9%、淨利年增 -87.9%、單季 EPS 0.18
+・2881 富邦金｜金控（台北富邦銀行、富邦人壽）
+    2026Q3 季報（12/04 抓到）；財報後 -4.0%（0050 -2.8%，相對 -1.2%）；營收年增 -43.3%、淨利年增 -41.8%、單季 EPS 5.30
+・2882 國泰金｜金控（國泰人壽、國泰世華銀行）
+    2026Q3 季報（12/04 抓到）；財報後 -3.9%（0050 -2.8%，相對 -1.1%）；營收年增 -36.7%、淨利年增 -88.8%、單季 EPS 0.97
+【未來 7 天預定公布（美股）】
+AVGO 博通 12/09、COST 好市多 12/10
+📋 今天要做的事
+（你還沒開始投入真錢：停損和下單先當練習，熟悉流程就好）
+⚠️ 持股或追蹤清單有 2 則重大事件或負面新聞：花 2 分鐘看標題（在信件下方）
+   ↳ 為什麼：確認買它的理由有沒有改變；系統不會因為新聞自動賣出
+📰 另一封「財報快報」有 6 則：看財報後的漲跌和營收、獲利
+   ↳ 為什麼：了解公司實際表現；不需要動作，除非之後觸發停損
+
+────────────
+台股：通過 15 檔
+美股：通過 3 檔
+ETF 前段班：通過 6 檔
+⚠️ 持股／追蹤清單的事件與負面新聞：
+  • FIVE Five Below｜零售：2026-09-23 8-K 5.02 董事或高階主管異動
+  • 3406 玉晶光｜光學鏡頭：光電股一片慘綠！「這族群」卻逆勢收紅「元晶飆漲停」 大立光重挫7%、玉晶光也跌6.9% - FTNN新聞
+
+🔍 資料品質提醒（詳見網站「條件說明」頁最上面）：
+  • 股價歷史不到 12 個月的代號：355 個（新上市或待補抓）
+
+網站：https://KalebChen0509.github.io/stock-screener/
