@@ -1,0 +1,16 @@
+2026-12-08 07:48:08,324 INFO screener: downloading https://www.sec.gov/files/company_tickers_exchange.json
+2026-12-08 07:48:08,429 INFO screener:   -> /tmp/sec/company_tickers_exchange.json (1 MB)
+2026-12-08 07:48:08,451 INFO screener: downloading https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip
+2026-12-08 07:48:12,884 INFO screener:   -> /tmp/sec/submissions.zip (1584 MB)
+2026-12-08 07:48:31,567 INFO screener: US 8-K events: 764622
+2026-12-08 07:48:31,599 INFO screener: US universe: 5995 companies
+2026-12-08 07:48:31,967 INFO screener: downloading https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+2026-12-08 07:48:36,056 INFO screener:   -> /tmp/sec/companyfacts.zip (1431 MB)
+2026-12-08 07:48:36,149 INFO screener: parsing 5859 companyfacts files
+2026-12-08 08:03:48,018 INFO screener:   ... 1000/5859
+2026-12-08 08:17:03,597 INFO screener:   ... 2000/5859
+2026-12-08 08:28:11,223 INFO screener:   ... 3000/5859
+2026-12-08 08:35:11,042 INFO screener:   ... 4000/5859
+2026-12-08 08:38:59,328 INFO screener:   ... 5000/5859
+2026-12-08 08:43:27,064 INFO screener: US shares fix: 243 companies without share count, Yahoo 238/243
+2026-12-08 08:43:46,204 INFO screener: US fundamentals: 185809 rows, 4440 companies

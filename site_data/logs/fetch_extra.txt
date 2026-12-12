@@ -1,0 +1,2 @@
+2026-12-12 12:00:05,857 INFO screener: chips: {'days_fetched': [], 'days_total': 65, 'stocks': 2024}
+2026-12-12 12:00:12,049 INFO screener: estimates: 2/2 updated (full=False)

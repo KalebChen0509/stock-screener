@@ -1,0 +1,68 @@
+2026-12-12 12:02:36,333 INFO screener: kline tickers: 6643 (priority 6479)
+2026-12-12 12:02:44,745 INFO screener: kline 1d 150/6478
+2026-12-12 12:02:50,276 INFO screener: kline 1d 300/6478
+2026-12-12 12:02:55,344 INFO screener: kline 1d 450/6478
+2026-12-12 12:03:00,775 INFO screener: kline 1d 600/6478
+2026-12-12 12:03:05,975 INFO screener: kline 1d 750/6478
+2026-12-12 12:03:11,342 INFO screener: kline 1d 900/6478
+2026-12-12 12:03:16,775 INFO screener: kline 1d 1050/6478
+2026-12-12 12:03:21,982 INFO screener: kline 1d 1200/6478
+2026-12-12 12:03:27,219 INFO screener: kline 1d 1350/6478
+2026-12-12 12:03:32,487 INFO screener: kline 1d 1500/6478
+2026-12-12 12:03:34,343 ERROR yfinance: $VAL: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:03:37,830 ERROR yfinance: 
+1 Failed download:
+2026-12-12 12:03:37,830 ERROR yfinance: ['VAL']: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:03:38,006 INFO screener: kline 1d 1650/6478
+2026-12-12 12:03:43,238 INFO screener: kline 1d 1800/6478
+2026-12-12 12:03:48,366 INFO screener: kline 1d 1950/6478
+2026-12-12 12:03:50,372 ERROR yfinance: $HZO: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:03:52,085 ERROR yfinance: $DV: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:03:53,325 ERROR yfinance: 
+2 Failed downloads:
+2026-12-12 12:03:53,325 ERROR yfinance: ['HZO', 'DV']: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:03:53,503 INFO screener: kline 1d 2100/6478
+2026-12-12 12:03:58,531 INFO screener: kline 1d 2250/6478
+2026-12-12 12:04:03,518 INFO screener: kline 1d 2400/6478
+2026-12-12 12:04:08,885 INFO screener: kline 1d 2550/6478
+2026-12-12 12:04:13,957 INFO screener: kline 1d 2700/6478
+2026-12-12 12:04:18,847 INFO screener: kline 1d 2850/6478
+2026-12-12 12:04:24,035 INFO screener: kline 1d 3000/6478
+2026-12-12 12:04:29,005 INFO screener: kline 1d 3150/6478
+2026-12-12 12:04:31,557 ERROR yfinance: $BOW: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:04:33,765 ERROR yfinance: 
+1 Failed download:
+2026-12-12 12:04:33,765 ERROR yfinance: ['BOW']: possibly delisted; no price data found  (1d 2026-12-02 -> 2026-12-12)
+2026-12-12 12:04:33,941 INFO screener: kline 1d 3300/6478
+2026-12-12 12:04:38,967 INFO screener: kline 1d 3450/6478
+2026-12-12 12:04:43,972 INFO screener: kline 1d 3600/6478
+2026-12-12 12:04:49,048 INFO screener: kline 1d 3750/6478
+2026-12-12 12:04:54,132 INFO screener: kline 1d 3900/6478
+2026-12-12 12:04:59,282 INFO screener: kline 1d 4050/6478
+2026-12-12 12:05:04,232 INFO screener: kline 1d 4200/6478
+2026-12-12 12:05:09,135 INFO screener: kline 1d 4350/6478
+2026-12-12 12:05:14,103 INFO screener: kline 1d 4500/6478
+2026-12-12 12:05:19,010 INFO screener: kline 1d 4650/6478
+2026-12-12 12:05:24,100 INFO screener: kline 1d 4800/6478
+2026-12-12 12:05:28,883 INFO screener: kline 1d 4950/6478
+2026-12-12 12:05:33,678 INFO screener: kline 1d 5100/6478
+2026-12-12 12:05:38,539 INFO screener: kline 1d 5250/6478
+2026-12-12 12:05:43,426 INFO screener: kline 1d 5400/6478
+2026-12-12 12:05:48,069 INFO screener: kline 1d 5550/6478
+2026-12-12 12:05:52,961 INFO screener: kline 1d 5700/6478
+2026-12-12 12:05:57,875 INFO screener: kline 1d 5850/6478
+2026-12-12 12:06:03,728 INFO screener: kline 1d 6000/6478
+2026-12-12 12:06:08,432 INFO screener: kline 1d 6150/6478
+2026-12-12 12:06:13,093 INFO screener: kline 1d 6300/6478
+2026-12-12 12:06:17,939 INFO screener: kline 1d 6450/6478
+2026-12-12 12:06:19,174 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-12 12:06:19,277 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-12-12 12:06:19,324 ERROR yfinance: $1589.TW: possibly delisted; no timezone found
+2026-12-12 12:06:19,754 ERROR yfinance: 
+1 Failed download:
+2026-12-12 12:06:19,755 ERROR yfinance: ['1589.TW']: possibly delisted; no timezone found
+2026-12-12 12:06:19,790 INFO screener: kline 1d 6478/6478
+2026-12-12 12:06:21,999 INFO screener: kline 1d 4/4
+2026-12-12 12:06:24,760 INFO screener: kline 1mo 4/4
+2026-12-12 14:43:10,489 INFO screener: kline: {'tickers': 6643, 'with_daily': 6498, 'backfilled': 4, 'remaining': 165, 'refetched_splits': ['BLNK', 'CETX', 'CYPH', 'MYSZ']}
+2026-12-12 14:44:15,443 INFO screener: kline site files: {'tw': 1989, 'us': 4440, 'etf': 43, 'idx': 6}
