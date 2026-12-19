@@ -1,0 +1,12 @@
+2026-12-19 01:37:30,989 INFO screener: chips: {'days_fetched': ['2026-12-18'], 'days_total': 70, 'stocks': 2030}
+2026-12-19 01:37:33,457 WARNING yfinance: Crumb fetch rate-limited (HTTP 429), continuing without crumb
+2026-12-19 01:37:33,648 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:33,801 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:33,936 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:35,340 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:35,481 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:35,652 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:36,928 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:37,072 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:37,216 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-19 01:37:38,323 INFO screener: estimates: 3/3 updated (full=False)
