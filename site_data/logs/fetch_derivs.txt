@@ -1,0 +1,4 @@
+2026-12-26 02:36:22,551 WARNING yfinance: Crumb fetch rate-limited (HTTP 429), continuing without crumb
+2026-12-26 02:48:11,581 INFO screener: derivs: did {'us_vol': 10057}; progress {'fut_TX': {'have': 238, 'total': 238}, 'fut_MTX': {'have': 238, 'total': 238}, 'fut_TMF': {'have': 28, 'total': 28}, 'opt_TXO': {'have': 238, 'total': 238}, 'pcr': {'have': 73, 'total': 238}, 'insti': {'have': 0, 'total': 101}, 'complete': False}
+2026-12-26 02:48:11,581 INFO screener: derivs update: {'did': {'us_vol': 10057}, 'progress': {'fut_TX': {'have': 238, 'total': 238}, 'fut_MTX': {'have': 238, 'total': 238}, 'fut_TMF': {'have': 28, 'total': 28}, 'opt_TXO': {'have': 238, 'total': 238}, 'pcr': {'have': 73, 'total': 238}, 'insti': {'have': 0, 'total': 101}, 'complete': False}, 'requests_left': 0}
+complete=0

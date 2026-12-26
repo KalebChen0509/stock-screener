@@ -1,0 +1,60 @@
+2026-12-26 02:48:15,604 INFO screener: kline tickers: 6635 (priority 6471)
+2026-12-26 02:48:24,004 INFO screener: kline 1d 150/6470
+2026-12-26 02:48:28,520 INFO screener: kline 1d 300/6470
+2026-12-26 02:48:32,730 INFO screener: kline 1d 450/6470
+2026-12-26 02:48:37,116 INFO screener: kline 1d 600/6470
+2026-12-26 02:48:41,409 INFO screener: kline 1d 750/6470
+2026-12-26 02:48:45,683 INFO screener: kline 1d 900/6470
+2026-12-26 02:48:50,022 INFO screener: kline 1d 1050/6470
+2026-12-26 02:48:54,174 INFO screener: kline 1d 1200/6470
+2026-12-26 02:48:58,362 INFO screener: kline 1d 1350/6470
+2026-12-26 02:49:02,639 INFO screener: kline 1d 1500/6470
+2026-12-26 02:49:06,878 INFO screener: kline 1d 1650/6470
+2026-12-26 02:49:11,102 INFO screener: kline 1d 1800/6470
+2026-12-26 02:49:15,391 INFO screener: kline 1d 1950/6470
+2026-12-26 02:49:19,657 INFO screener: kline 1d 2100/6470
+2026-12-26 02:49:23,836 INFO screener: kline 1d 2250/6470
+2026-12-26 02:49:25,233 ERROR yfinance: $OGN: possibly delisted; no price data found  (1d 2026-12-16 -> 2026-12-25)
+2026-12-26 02:49:27,790 ERROR yfinance: 
+1 Failed download:
+2026-12-26 02:49:27,790 ERROR yfinance: ['OGN']: possibly delisted; no price data found  (1d 2026-12-16 -> 2026-12-25)
+2026-12-26 02:49:28,048 INFO screener: kline 1d 2400/6470
+2026-12-26 02:49:32,252 INFO screener: kline 1d 2550/6470
+2026-12-26 02:49:36,475 INFO screener: kline 1d 2700/6470
+2026-12-26 02:49:40,657 INFO screener: kline 1d 2850/6470
+2026-12-26 02:49:44,888 INFO screener: kline 1d 3000/6470
+2026-12-26 02:49:49,128 INFO screener: kline 1d 3150/6470
+2026-12-26 02:49:53,246 INFO screener: kline 1d 3300/6470
+2026-12-26 02:49:57,352 INFO screener: kline 1d 3450/6470
+2026-12-26 02:50:01,423 INFO screener: kline 1d 3600/6470
+2026-12-26 02:50:05,547 INFO screener: kline 1d 3750/6470
+2026-12-26 02:50:09,748 INFO screener: kline 1d 3900/6470
+2026-12-26 02:50:13,890 INFO screener: kline 1d 4050/6470
+2026-12-26 02:50:18,096 INFO screener: kline 1d 4200/6470
+2026-12-26 02:50:22,190 INFO screener: kline 1d 4350/6470
+2026-12-26 02:50:28,563 INFO screener: kline 1d 4500/6470
+2026-12-26 02:50:32,770 INFO screener: kline 1d 4650/6470
+2026-12-26 02:50:36,941 INFO screener: kline 1d 4800/6470
+2026-12-26 02:50:41,139 INFO screener: kline 1d 4950/6470
+2026-12-26 02:50:45,094 INFO screener: kline 1d 5100/6470
+2026-12-26 02:50:49,183 INFO screener: kline 1d 5250/6470
+2026-12-26 02:50:53,306 INFO screener: kline 1d 5400/6470
+2026-12-26 02:50:56,957 ERROR yfinance: $JACS: possibly delisted; no price data found  (1d 2026-12-16 -> 2026-12-25)
+2026-12-26 02:50:57,041 ERROR yfinance: 
+1 Failed download:
+2026-12-26 02:50:57,041 ERROR yfinance: ['JACS']: possibly delisted; no price data found  (1d 2026-12-16 -> 2026-12-25)
+2026-12-26 02:50:57,296 INFO screener: kline 1d 5550/6470
+2026-12-26 02:51:01,189 INFO screener: kline 1d 5700/6470
+2026-12-26 02:51:05,168 INFO screener: kline 1d 5850/6470
+2026-12-26 02:51:09,120 INFO screener: kline 1d 6000/6470
+2026-12-26 02:51:13,075 INFO screener: kline 1d 6150/6470
+2026-12-26 02:51:17,014 INFO screener: kline 1d 6300/6470
+2026-12-26 02:51:21,043 INFO screener: kline 1d 6450/6470
+2026-12-26 02:51:22,448 ERROR yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-12-26 02:51:22,449 ERROR yfinance: $1589.TW: possibly delisted; no timezone found
+2026-12-26 02:51:22,484 ERROR yfinance: 
+1 Failed download:
+2026-12-26 02:51:22,484 ERROR yfinance: ['1589.TW']: possibly delisted; no timezone found
+2026-12-26 02:51:22,520 INFO screener: kline 1d 6470/6470
+2026-12-26 06:11:03,720 INFO screener: kline: {'tickers': 6635, 'with_daily': 6523, 'backfilled': 0, 'remaining': 165, 'refetched_splits': []}
+2026-12-26 06:12:22,691 INFO screener: kline site files: {'tw': 1997, 'us': 4424, 'etf': 43, 'idx': 6}
