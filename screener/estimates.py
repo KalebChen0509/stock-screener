@@ -153,6 +153,21 @@ def update(tickers: list[str], today=None, recent: list[str] | None = None, full
     return {"updated": ok, "tried": len(todo), "full": full}
 
 
+def valuation_inputs(db: dict | None = None) -> pd.DataFrame:
+    """估值用：index=代號，eps_fwd（下一會計年度預估 EPS，沒有就用本年度）、eps_fwd_growth、target_mean。"""
+    db = load() if db is None else db
+    rows = {}
+    for sym, r in db.items():
+        if sym.startswith("_") or not isinstance(r, dict):
+            continue
+        e = r.get("eps") or {}
+        ny, cy = e.get("+1y") or {}, e.get("0y") or {}
+        eps = _f(ny.get("avg")) if _f(ny.get("avg")) is not None else _f(cy.get("avg"))
+        g = _f(ny.get("growth")) if _f(ny.get("avg")) is not None else _f(cy.get("growth"))
+        rows[sym] = {"eps_fwd": eps, "eps_fwd_growth": g, "target_mean": _f((r.get("target") or {}).get("mean"))}
+    return pd.DataFrame.from_dict(rows, orient="index", columns=["eps_fwd", "eps_fwd_growth", "target_mean"]).astype(float)
+
+
 def site_table(db: dict | None = None, prices: dict | None = None) -> dict:
     """網站用：目標價（與目前股價的差距）、評等分布、EPS 預估、上次財報超乎預期幅度。"""
     db = load() if db is None else db

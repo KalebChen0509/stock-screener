@@ -306,12 +306,12 @@ def notify(majors: list[dict], digest: list[dict], pages_url: str = "", send=Non
     def go(subject, evs, header):
         mail, line = news_brief.build(evs, header, reading, st, today, pages_url, runner=ai_runner)
         try:
-            return send(subject, mail, line_text=f"{subject}\n{line}")
+            return send(subject, mail, line_text=line)      # 標題已經在 line 的第一行，不重複
         except TypeError:                               # 測試用的 send(subject, text)
             return send(subject, mail)
     if majors:
         subj = "【重大】" + "、".join(dict.fromkeys(e["label"] for e in majors))
-        if go(subj[:80], majors, "市場重大事件（立即通知）"):
+        if go(subj[:80], majors, "市場重大事件"):
             sent["major"] = len(majors)
     if digest:
         if go(f"【注意】市場事件彙整 {len(digest)} 則", digest, "過去一天的「注意」等級事件"):

@@ -22,6 +22,13 @@
   金融：RIM（等同「合理股價淨值比」）、REL（股價淨值比、本益比）；不用現金流與企業價值
   成長觀察：DCF、REL（EV/營收）；只觀察不買
   新藥研究、排除：不估值
+  高品質成長（2026-11-28；近 5 年平均 ROE ≥ 20%、近 3 年平均毛利 ≥ 40%、營益率 ≥ 20%、每年獲利的一般／循環公司）：
+       RIM、DCF（前 5 年成長上限放寬到 25%）、REL（本益比、EV/EBIT）、FPE 同業預估本益比、FPEF 成長＋ROE 合理本益比
+  FPE  同業預估本益比：同業（有分析師預估的公司）「股價 ÷ 下一會計年度預估 EPS」中位數 × 這家公司的預估 EPS
+  FPEF 合理本益比：預估 EPS 依「分析師預估成長率（沒有就用近 3 年營收成長）」成長，10 年內降到永續成長；
+       每年配出 1 − 成長率 ÷ ROE（其餘再投資），用要求報酬率折現 → 每股價值；合理本益比 = 每股價值 ÷ 預估 EPS
+       沒有分析師預估時（台股、回測）用近四季 EPS × (1 + 成長率) 當第一年 EPS
+  分析師平均目標價：只並列對照，不放進合理價中位數（避免直接相信分析師、也只有美股大型股有）
   股東權益為負或很薄（權益 ÷ 資產 < 5%，常見於大量買回的美股）：停用 RIM 與股價淨值比
 
 四、反推 DCF：讓 DCF 價值剛好等於目前市值的「第 1～5 年成長率」＝市場隱含成長率
@@ -42,19 +49,25 @@ DEFAULTS = {
     "re_bounds": [0.06, 0.16],
     "beta_bounds": [0.3, 2.0],
     "min_peers": 5,
+    "quality_g1_max": 0.25,                    # 高品質成長：DCF 前 5 年成長上限
+    "fpef_g_bounds": [0.0, 0.30],              # 合理本益比模型的起始成長率上下限
+    "fpef_roe_max": 0.60,                      # 合理本益比模型的 ROE 上限（算再投資比例用）
     "undervalued": 0.30,                       # 安全邊際 ≥ 30% 標為低估
     "overvalued": -0.20,                       # ≤ −20% 標為高估
 }
-MODEL_LABEL = {"rim": "RIM", "dcf": "DCF", "rel": "同業", "pbh": "歷史P/B"}
+MODEL_LABEL = {"rim": "RIM", "dcf": "DCF", "rel": "同業", "pbh": "歷史P/B", "fpe": "同業預估本益比", "fpef": "合理本益比"}
+MODELS = ("rim", "dcf", "rel", "pbh", "fpe", "fpef")
 TEMPLATE_MODELS = {
     "general": ("rim", "dcf", "rel"), "defensive": ("rim", "dcf", "rel"), "utility": ("rim", "dcf", "rel"),
     "cyclical": ("rim", "pbh", "rel"), "construction": ("rim", "pbh", "rel"),
     "financial": ("rim", "rel"), "growth_watch": ("dcf", "rel"),
+    "quality": ("rim", "dcf", "rel", "fpe", "fpef"),
     "biotech_research": (), "exclude": (),
 }
 REL_MULTIPLES = {
     "general": ("pe", "pb", "evebit"), "defensive": ("pe", "pb", "evebit"), "utility": ("pe", "pb", "evebit"),
     "cyclical": ("pb",), "construction": ("pb",), "financial": ("pb", "pe"), "growth_watch": ("evsales",),
+    "quality": ("pe", "evebit"),
 }
 
 
@@ -142,6 +155,21 @@ def _dcf_vec(fcf0, g1, gT, r, years1=5, years2=5):
     return np.where(ok, v, np.nan)
 
 
+def _fpef_vec(eps1, g0, gT, r, roe, years=10):
+    """合理本益比模型（兩階段股利折現，用 EPS 與「成長所需再投資」推配息）。回傳每股價值。"""
+    eps1, g0, r, roe = (np.asarray(x, float) for x in (eps1, g0, r, roe))
+    v = np.zeros_like(eps1)
+    e = eps1.copy()
+    for t in range(1, years + 1):
+        g_t = g0 + (gT - g0) * (t - 1) / (years - 1)
+        payout = np.clip(1 - g_t / roe, 0.1, 1.0)
+        v += e * payout / (1 + r) ** t
+        e = e * (1 + g_t)
+    payout_T = np.clip(1 - gT / roe, 0.1, 1.0)
+    v += e * payout_T / (r - gT) / (1 + r) ** years
+    return np.where((eps1 > 0) & (r > gT), v, np.nan)
+
+
 def _implied_vec(target, fcf0, gT, r, lo=-0.10, hi=0.40, iters=50):
     ok = np.isfinite(target) & (target > 0) & np.isfinite(fcf0) & (fcf0 > 0) & np.isfinite(r) & (r > gT)
     n = len(target)
@@ -218,6 +246,8 @@ def value_frame(df: pd.DataFrame, beta: pd.Series, market: str, cfg: dict | None
     fcf0 = np.where(np.isfinite(fcf0), fcf0, col("fcf_3y_avg"))
     hist_g = col("revenue_cagr_3y")
     g1 = np.where(np.isfinite(hist_g), np.clip(hist_g, *c["g1_bounds"]), 0.0)
+    qmask = tpl == "quality"
+    g1 = np.where(qmask & np.isfinite(hist_g), np.clip(hist_g, c["g1_bounds"][0], c["quality_g1_max"]), g1)
     ebit, rev = col("op_income"), col("revenue")
 
     # ---- 各模型（總股東價值）----
@@ -244,7 +274,33 @@ def value_frame(df: pd.DataFrame, beta: pd.Series, market: str, cfg: dict | None
                 warnings.simplefilter("ignore", RuntimeWarning)
                 rel[sel] = np.nanmedian(stack, axis=0)
     pbh = col("pb_hist_median") * eq
-    models = {"rim": rim, "dcf": dcf, "rel": rel, "pbh": pbh}
+    # ---- 預估本益比（每股；之後乘股數換成總值，跟其他模型同一套流程）----
+    eps_f = col("eps_fwd")
+    eps_f = np.where(eps_f > 0, eps_f, np.nan)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        fpe_ratio = np.where(np.isfinite(eps_f) & (px > 0), px / eps_f, np.nan)
+    pg = df["peer_group"].values if "peer_group" in df else (df["industry"].values if "industry" in df else np.array([""] * len(df)))
+    fr = pd.Series(fpe_ratio)
+    fr = fr.where((fr > 0) & (fr < 200))
+    med_g = fr.groupby(pd.Series(pg)).transform("median")
+    cnt_g = fr.groupby(pd.Series(pg)).transform("count")
+    med_all = fr.median() if fr.notna().sum() >= c["min_peers"] else np.nan
+    peer_fpe = np.where(cnt_g.values >= c["min_peers"], med_g.values, med_all)
+    fpe = peer_fpe * eps_f * sh
+    # 合理本益比：起始成長率用分析師預估（下一年 EPS 成長），沒有就用近 3 年營收成長
+    g_an = col("eps_fwd_growth")
+    g0 = np.where(np.isfinite(g_an), g_an, hist_g)
+    g0 = np.clip(np.nan_to_num(g0), *c["fpef_g_bounds"])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        eps_ttm = np.where(sh > 0, ni / sh, np.nan)
+    eps1 = np.where(np.isfinite(eps_f), eps_f, eps_ttm * (1 + g0))
+    roe_f = np.clip(np.where(np.isfinite(roe_used), roe_used, r), r, c["fpef_roe_max"])
+    fpef_ps = _fpef_vec(eps1, g0, gT, r, roe_f)
+    fpef = fpef_ps * sh
+    with np.errstate(divide="ignore", invalid="ignore"):
+        fair_pe = np.where(eps1 > 0, fpef_ps / eps1, np.nan)
+    tgt = col("target_mean")
+    models = {"rim": rim, "dcf": dcf, "rel": rel, "pbh": pbh, "fpe": fpe, "fpef": fpef}
     use = {}
     for m in models:
         if "template" in df:
@@ -259,7 +315,7 @@ def value_frame(df: pd.DataFrame, beta: pd.Series, market: str, cfg: dict | None
         with np.errstate(divide="ignore", invalid="ignore"):
             x = v / sh
         per[m] = np.where(use[m] & valid & np.isfinite(x) & (x > 0), x, np.nan)
-    M = np.vstack([per[m] for m in ("rim", "dcf", "rel", "pbh")])
+    M = np.vstack([per[m] for m in MODELS])
     cnt = np.isfinite(M).sum(axis=0)
     import warnings
     with warnings.catch_warnings():
@@ -278,11 +334,14 @@ def value_frame(df: pd.DataFrame, beta: pd.Series, market: str, cfg: dict | None
         imp = _implied_vec(mcap - net_cash, fcf0, gT, r)
     names = []
     for i in range(len(df)):
-        ms = [MODEL_LABEL[m] for m in ("rim", "dcf", "rel", "pbh") if np.isfinite(per[m][i])]
+        ms = [MODEL_LABEL[m] for m in MODELS if np.isfinite(per[m][i])]
         names.append("、".join(ms))
     out = pd.DataFrame({
         "id": ids, "fair_low": lo_, "fair_base": base, "fair_high": hi_, "mos": mos,
         "val_rim": per["rim"], "val_dcf": per["dcf"], "val_rel": per["rel"], "val_pbh": per["pbh"],
+        "val_fpe": per["fpe"], "val_fpef": per["fpef"], "peer_fpe": np.where(np.isfinite(per["fpe"]), peer_fpe, np.nan),
+        "fair_pe": np.where(np.isfinite(per["fpef"]), fair_pe, np.nan), "fpef_g0": np.where(np.isfinite(per["fpef"]), g0, np.nan),
+        "val_target": np.where(np.isfinite(tgt) & (tgt > 0), tgt, np.nan),
         "implied_g": imp, "hist_g": hist_g, "beta": b, "r_e": r, "rf": rf_, "erp": erp,
         "retention": ret, "g1": g1, "terminal_g": gT, "val_conf": conf, "val_label": label,
         "roe_used": roe_used, "val_models": names, "val_n": cnt,

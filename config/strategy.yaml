@@ -767,6 +767,12 @@ valuation:
   re_bounds: [0.06, 0.16]           # 要求報酬率上下限
   undervalued: 0.30                 # 安全邊際 ≥ 30% 標為「低估」
   overvalued: -0.20                 # 安全邊際 ≤ −20% 標為「高估」
+  # 高品質成長模板（2026-11-28）：長期高 ROE＋高毛利＋高營益率、每年獲利的一般／循環公司（例：NVDA、台積電）
+  # 改用 RIM、DCF、同業本益比與 EV/EBIT、同業預估本益比、合理本益比；分析師目標價只並列對照
+  quality: {roe_5y: 0.20, gross_margin_3y: 0.40, op_margin_3y: 0.20}
+  quality_g1_max: 0.25              # 高品質成長的 DCF 前 5 年成長上限（一般公司 12%）
+  fpef_g_bounds: [0.0, 0.30]        # 合理本益比模型：起始成長率上下限
+  fpef_roe_max: 0.60                # 合理本益比模型：ROE 上限（推算再投資比例用）
 
 backtest:
   start: "2016-10-01"

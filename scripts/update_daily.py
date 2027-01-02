@@ -30,6 +30,7 @@ STOCK_COLS = ["id", "name", "industry", "close", "market_cap", "pe", "pb", "earn
               "share_growth", "cf_type", "cf_type_ok", "cfo_3y", "cfi_3y", "cff_3y", "cfo_positive_3y", "gross_margin_min3y", "gross_margin_avg3y", "op_margin_min3y",
               "op_margin_avg3y", "rd_to_revenue", "revenue_cagr_3y", "ret_12m", "mom_12m_pct", "pledge_ratio",
               "fair_low", "fair_base", "fair_high", "mos", "val_rim", "val_dcf", "val_rel", "implied_g",
+              "val_fpe", "val_fpef", "peer_fpe", "fair_pe", "fpef_g0", "val_target", "eps_fwd", "template_orig",
               "hist_g", "beta", "r_e", "retention", "g1", "val_label", "val_conf", "sue", "rev_yoy_3m", "rev_accel",
               "industry_norm", "template", "template_label", "peer_group", "peer_n", "roe_norm", "roe_avg5y", "roe_avg10y",
               "roe_years", "gm_peak_ratio", "pb_hist_median", "pb_hist_pct", "val_pbh", "val_models", "roe_used",
@@ -282,6 +283,12 @@ def main():
         ctx = {"adj": adj, "close": close, "ymap": ymap, "index": idx_t, "rf": rf_live,
                "implied": True, "valuation": True,
                "phase": (ph_now.get(mkt) or {}).get("phase") if cyc_on else None}
+        if mkt == "us":
+            try:
+                from screener import estimates as _est
+                ctx["estimates"] = _est.valuation_inputs()
+            except Exception as e:  # noqa
+                log.warning("estimates for valuation: %s", e)
         res = screen_market(panels[mkt], infos[mkt], px, r6, today, cfg, mkt, ret12=r12,
                             events=ev_all.get(mkt), pledge=pledge if mkt == "tw" else None, month_rev=mrw, ctx=ctx)
         df = res["all"]
@@ -457,6 +464,7 @@ def main():
                 "quarters": quarterly_history(raws[mkt], panels[mkt], sid),
                 "valuation": ({k: (None if (isinstance(v, float) and not np.isfinite(v)) else v)
                                for k, v in df.loc[sid, [c_ for c_ in ["fair_low", "fair_base", "fair_high", "mos", "val_rim", "val_dcf",
+                                                        "val_fpe", "val_fpef", "peer_fpe", "fair_pe", "fpef_g0", "val_target", "eps_fwd", "template_orig",
                                                         "val_rel", "val_pbh", "implied_g", "hist_g", "beta", "r_e", "retention",
                                                         "g1", "val_label", "val_conf", "val_models", "roe_used", "template",
                                                         "template_label", "peer_group", "peer_n", "pb_hist_median",

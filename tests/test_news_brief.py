@@ -51,6 +51,7 @@ def test_ai_summary_used_and_no_urls():
     mail, line = B.build(evs(), "過去一天的「注意」等級事件", READ, st, "2026-11-11", runner=runner)
     assert "國安基金 11/10 第 10 度進場，規模上限 5,000 億元" in line
     assert "台股加權指數11/10 單日 -4.5%" in line                                # 數字事件照原標題（本身有數字）
+    assert "・可動用額度 5,000 億元" in line                                       # LINE 也有重點
     assert "一週 -5,510 點" in line and "http" not in line                       # LINE：有台股數字、沒有網址
     assert "・可動用額度 5,000 億元" in mail and "【目前市場數字】" in mail and "http" not in mail.replace("https://kalebchen", "")
     assert json.loads(QUOTA.read_text())["calls"] == 1
@@ -61,7 +62,15 @@ def test_fallback_when_ai_fails_or_quota():
         raise RuntimeError("timeout")
     st = {}
     mail, line = B.build(evs(), "h", READ, st, "2026-11-11", runner=boom)
-    assert "國安基金：國安基金第10次進場 護盤" in line and "國安基金第10次進場 護盤（經濟日報）" in mail
+    assert "第10次進場" not in line and "另有 1 則新聞沒讀到內文" in line             # 「注意」只有標題沒有用：LINE 不列
+    assert "國安基金第10次進場 護盤（經濟日報）" in mail and "逾時" in line
+    major = [dict(evs()[1], level="重大")]
+    def expired(prompt):
+        raise RuntimeError("claude exit 1: Failed to authenticate: this login reached its time limit")
+    n = json.loads(QUOTA.read_text())["calls"]
+    mail, line = B.build(major, "h", READ, st, "2026-11-11", runner=expired)
+    assert "國安基金：國安基金第10次進場 護盤" in line and "auth login" in line       # 「重大」照樣通知，並說明為什麼沒有重點
+    assert json.loads(QUOTA.read_text())["calls"] == n                              # 登入過期不算次數
     assert "http" not in line and "系統依新聞標題整理" in mail
     os.environ["NEWS_AI_MAX"] = "1"
     QUOTA.write_text(json.dumps({"day": "2026-11-11", "calls": 1}))

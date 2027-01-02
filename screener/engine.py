@@ -77,6 +77,14 @@ def screen_market(panel: pd.DataFrame, info: pd.DataFrame, px: pd.DataFrame,
         hist = history_metrics(pm, date, ctx.get("close"), ctx.get("ymap"),
                                df.set_index("id")["pb"].replace([np.inf, -np.inf], np.nan))
         df = df.join(hist, on="id")
+        # 長期高 ROE＋高毛利＋高營益率 → 高品質成長模板（估值加預估本益比；不再當循環股）
+        from .industries import reclassify_quality
+        df = reclassify_quality(df, (cfg.get("valuation", {}) or {}).get("quality"))
+        # 分析師預估（只有美股、只有每日更新有；回測沒有歷史預估 → 這兩個欄位是空的，對應模型自動略過）
+        est = ctx.get("estimates")
+        if est is not None and len(est):
+            for c_ in ("eps_fwd", "eps_fwd_growth", "target_mean"):
+                df[c_] = df["id"].map(est[c_]) if c_ in est else np.nan
         # 正常化 ROE：循環股用 10 年平均、其他用 5 年平均；年數不足時退回較短的平均或近四季
         r5 = df["roe_avg5y"].fillna(df["roe"])
         df["roe_norm"] = np.where(df["template"] == "cyclical", df["roe_avg10y"].fillna(r5), r5)

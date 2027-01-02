@@ -41,9 +41,10 @@ const METRICS = {
 };
 const mlabel = (m) => (METRICS[m] ? METRICS[m][0] : m);
 const GROUP_SHORT = { financials: "金融", rd_heavy: "研發密集", cyclicals: "循環股", discretionary: "非必需消費", staples: "必需消費", healthcare: "醫療", utilities_telecom: "公用/電信" };
-const TEMPLATE_LABEL = { general: "一般", cyclical: "循環", financial: "金融", construction: "營建", utility: "公用", defensive: "防禦", growth_watch: "成長觀察", biotech_research: "新藥研究", exclude: "排除" };
+const TEMPLATE_LABEL = { general: "一般", cyclical: "循環", financial: "金融", construction: "營建", utility: "公用", defensive: "防禦", growth_watch: "成長觀察", quality: "高品質成長", biotech_research: "新藥研究", exclude: "排除" };
 const TEMPLATE_NOTE = {
-  general: "一般公司：三種估值模型（RIM、DCF、同業）", cyclical: "循環股：看循環平均、股價淨值比、高峰警示；ROE 用 10 年平均",
+  general: "一般公司：三種估值模型（RIM、DCF、同業）",
+  quality: "高品質成長：近 5 年 ROE ≥ 20%、毛利 ≥ 40%、營益率 ≥ 20%；加看預估本益比與合理本益比，不當循環股", cyclical: "循環股：看循環平均、股價淨值比、高峰警示；ROE 用 10 年平均",
   financial: "金融股：看 ROE、股價淨值比、本益比；不用現金流條件", construction: "營建：完工才認列，看 5 年平均 ROE、歷史股價淨值比、近 3 年現金流合計",
   utility: "公用：負債高、流動比低是常態；自由現金流條件不適用", defensive: "防禦：品牌與專利多來自併購，無形資產門檻放寬",
   growth_watch: "成長觀察：只估值觀察，不自動買進", biotech_research: "新藥研究：還沒獲利，不自動篩，用研究工具估", exclude: "排除（創新板、空殼公司）",
@@ -1292,7 +1293,7 @@ function industryRulesHtml(c) {
     if ("value" in x) parts.push(f && f.op.startsWith("peer_pct") ? `門檻 ${Math.round(100 * x.value)}%` : `門檻 ${fmtMetric(x.metric || (f || {}).metric, x.value, "tw")}`);
     return `「${esc(nm)}」${parts.join("、")}`;
   }).join("；");
-  const models = { general: "RIM、DCF、同業", defensive: "RIM、DCF、同業", utility: "RIM、DCF、同業", cyclical: "RIM（10 年 ROE）、歷史 P/B、同業 P/B", construction: "RIM（5 年 ROE）、歷史 P/B、同業 P/B", financial: "RIM、同業 P/B 與本益比", growth_watch: "DCF、EV/營收（只觀察）", biotech_research: "不估值（研究工具）", exclude: "—" };
+  const models = { general: "RIM、DCF、同業", defensive: "RIM、DCF、同業", utility: "RIM、DCF、同業", cyclical: "RIM（10 年 ROE）、歷史 P/B、同業 P/B", construction: "RIM（5 年 ROE）、歷史 P/B、同業 P/B", financial: "RIM、同業 P/B 與本益比", growth_watch: "DCF、EV/營收（只觀察）", quality: "RIM、DCF、同業本益比與 EV/EBIT、同業預估本益比、合理本益比", biotech_research: "不估值（研究工具）", exclude: "—" };
   const tpls = Object.keys(TEMPLATE_LABEL);
   const tov = ir.template_overrides || {};
   const iov = ir.industry_overrides || {};
@@ -1964,15 +1965,18 @@ function valuationCard(v, row, mkt) {
     ["剩餘收益模型（RIM）", v.val_rim, `以每股淨值為基礎，加上未來超額報酬（ROE − 要求報酬率）的折現；ROE 用${v.roe_used != null ? ` ${fmt.pct(v.roe_used, 1)}（${roeYrs}平均）` : "正常化 ROE"}，10 年內回到要求報酬率`],
     ["自由現金流折現（DCF）", v.val_dcf, `近 3 年平均自由現金流${mkt === "us" ? "（扣股票酬勞）" : ""}；前 5 年成長 ${fmt.pct(v.g1, 1)}，之後降到永續成長`],
     ["同業相對估值", v.val_rel, `${relHow}中位數套用到這家公司（同業：${esc(v.peer_group || row.peer_group || row.industry || "")}）`],
+    ["同業預估本益比", v.val_fpe, `同業「股價 ÷ 下一年度預估 EPS」中位數 ${v.peer_fpe == null ? "–" : (+v.peer_fpe).toFixed(1)} 倍 × 預估 EPS ${v.eps_fwd == null ? "–" : (+v.eps_fwd).toFixed(2)}（分析師預估，只有美股大型股）`],
+    ["合理本益比（成長＋ROE）", v.val_fpef, `起始成長 ${v.fpef_g0 == null ? "–" : fmt.pct(v.fpef_g0, 0)}，10 年內降到永續成長；用 ROE 推算再投資比例 → 合理本益比 ${v.fair_pe == null ? "–" : (+v.fair_pe).toFixed(1)} 倍`],
     ["歷史股價淨值比", v.val_pbh, `自己近 10 年股價淨值比中位數 ${v.pb_hist_median == null ? "–" : (+v.pb_hist_median).toFixed(2)} 倍 × 目前淨值；目前位在歷史第 ${v.pb_hist_pct == null ? "–" : Math.round(100 * v.pb_hist_pct)} 百分位`],
   ].filter(([, x], i) => i < 3 || x != null);
+  const tgtRow = v.val_target != null ? `<tr><td>分析師平均目標價（只對照）</td><td class="num">${cell(v.val_target)}</td><td class="num">${vsPx(v.val_target)}</td><td class="hint">華爾街 12 個月目標價平均；不放進合理價中位數</td></tr>` : "";
   const lbl = v.val_label || "";
   const cls = lbl === "低估" ? "pos" : lbl === "高估" ? "neg" : "";
   return `<div class="card"><h2>估值：合理價區間 ${cell(v.fair_low)}～${cell(v.fair_high)}（中位數 ${cell(v.fair_base)}）</h2>
     <p>目前股價 ${fmt.price(px)}，安全邊際 <b class="${cls}">${v.mos == null ? "–" : fmt.pct(v.mos, 0)}（${esc(lbl)}）</b>，可信度：${esc(v.val_conf || "–")}${tpl ? `　產業模板：${tplTag({ ...row, template: tpl })}，使用模型：${esc(v.val_models || "")}` : ""}</p>
     ${tpl === "cyclical" && v.gm_peak_ratio != null ? `<p class="hint">毛利率是長期平均的 ${(+v.gm_peak_ratio).toFixed(2)} 倍${v.gm_peak_ratio > 1.3 ? "：<b class=\"neg\">可能接近景氣高峰</b>，這時本益比看起來便宜是陷阱" : ""}。</p>` : ""}
     <div class="table-wrap"><table class="data compact"><thead><tr><th>模型</th><th class="num">每股價值</th><th class="num">相對股價</th><th>說明</th></tr></thead><tbody>
-    ${rows.map(([n, x, h]) => `<tr><td>${n}</td><td class="num">${cell(x)}</td><td class="num">${vsPx(x)}</td><td class="hint">${h}</td></tr>`).join("")}</tbody></table></div>
+    ${rows.map(([n, x, h]) => `<tr><td>${n}</td><td class="num">${cell(x)}</td><td class="num">${vsPx(x)}</td><td class="hint">${h}</td></tr>`).join("")}${tgtRow}</tbody></table></div>
     <p class="hint">市場隱含成長率 <b>${v.implied_g == null ? "–" : fmt.pct(v.implied_g, 1)}</b>（要讓 DCF 等於目前市值，前 5 年每年要成長多少）vs 過去 3 年營收年成長 ${v.hist_g == null ? "–" : fmt.pct(v.hist_g, 1)}：${v.implied_g != null && v.hist_g != null ? (v.implied_g > v.hist_g + 0.05 ? "市場期待明顯高於過去表現。" : v.implied_g < v.hist_g - 0.05 ? "市場期待低於過去表現，若能維持成長就有上漲空間。" : "市場期待與過去表現相當。") : ""}<br>
     要求報酬率 ${fmt.pct(v.r_e, 1)} ＝ 無風險利率＋β ${v.beta == null ? "（資料不足，以 1.0 計）" : (+v.beta).toFixed(2)} × 市場風險溢酬；保留率 ${fmt.pct(v.retention, 0)}。<br>
     估值是區間不是預測：輸入假設（成長率、要求報酬率）稍微改變，價值就會變動不少。三個模型差距很大時，可信度標為「低」。</p></div>`;

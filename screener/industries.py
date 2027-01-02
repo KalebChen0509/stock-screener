@@ -22,7 +22,7 @@ TEMPLATES = ["general", "cyclical", "financial", "construction", "utility", "def
              "growth_watch", "biotech_research", "exclude"]
 TEMPLATE_LABEL = {
     "general": "一般", "cyclical": "循環", "financial": "金融", "construction": "營建",
-    "utility": "公用", "defensive": "防禦", "growth_watch": "成長觀察",
+    "utility": "公用", "defensive": "防禦", "growth_watch": "成長觀察", "quality": "高品質成長",
     "biotech_research": "新藥研究", "exclude": "排除",
 }
 NOT_BUYABLE = {"growth_watch", "biotech_research", "exclude"}
@@ -118,6 +118,29 @@ def template_of(market: str, industry_norm: str, sid: str, sic=None, profitable=
     if t == "pharma":
         t = "defensive" if bool(profitable) else "biotech_research"
     return t
+
+
+QUALITY_FROM = ("general", "cyclical")
+QUALITY_DEFAULT = {"roe_5y": 0.20, "gross_margin_3y": 0.40, "op_margin_3y": 0.20}
+
+
+def reclassify_quality(df: pd.DataFrame, rule: dict | None = None) -> pd.DataFrame:
+    """長期高 ROE、高毛利、高營益率、每年獲利的一般／循環公司改用「高品質成長」模板（2026-11-28）。
+    例：NVDA 原本因半導體代碼被當循環股，只用淨值類模型估值，合理價只剩股價的一成多。
+    需要 roe_avg5y、gross_margin_avg3y、op_margin_avg3y、profitable_3y 欄位；缺任何一個就不改。"""
+    r = {**QUALITY_DEFAULT, **(rule or {})}
+    need = ("roe_avg5y", "gross_margin_avg3y", "op_margin_avg3y")
+    if not all(c in df for c in need) or "template" not in df:
+        return df
+    num = lambda c: pd.to_numeric(df[c], errors="coerce")  # noqa: E731
+    prof = df["profitable_3y"].fillna(False).astype(bool) if "profitable_3y" in df else True
+    m = (df["template"].isin(QUALITY_FROM) & (num("roe_avg5y") >= r["roe_5y"])
+         & (num("gross_margin_avg3y") >= r["gross_margin_3y"]) & (num("op_margin_avg3y") >= r["op_margin_3y"]) & prof)
+    df = df.copy()
+    df["template_orig"] = df["template"]
+    df.loc[m, "template"] = "quality"
+    df["template_label"] = df["template"].map(TEMPLATE_LABEL)
+    return df
 
 
 def assign(df: pd.DataFrame, market: str, min_peers: int = 15) -> pd.DataFrame:

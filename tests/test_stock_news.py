@@ -179,6 +179,70 @@ def test_clean_dup_and_skip():
     assert r["skipped"] == 2
 
 
+def test_name_hit_real_titles():
+    """1/2 使用者貼的通知：同字不同公司的標題不能算。"""
+    H = N.name_hit
+    no = [("tw", "2603", "長榮", "張榮發辭世十年爭產仍未歇 長榮鋼遭告再掀張家攻防"), ("tw", "2603", "長榮", "華航、長榮、 星宇規定很多人不知道"),
+          ("tw", "9911", "櫻花", "粉色浪漫警報！ 日本賞櫻花期預測與週邊景點指南"), ("tw", "1303", "南亞", "南亞科慘崩52％卻不賣！"),
+          ("tw", "8996", "高力", "高力北區元旦贏波登榜首"), ("tw", "2605", "新興", "強烈大陸冷氣團達標！賈新興：今晚至明晨仍有最低溫"),
+          ("tw", "2027", "大成鋼", "2027年AI股怎麼選？"), ("tw", "2027", "大成鋼", "台股漲34%，現金流驗收留給2027"),
+          ("us", "BKE", "Buckle", "Buckle up for 2027: predictions for F1"), ("us", "FIGS", "Figs", "Figs Prices Fall in Iran FOB Tehran")]
+    yes = [("tw", "2603", "長榮", "長榮海運年終 17 個月是真的嗎？"), ("tw", "2603", "長榮", "貨櫃三雄還能追嗎？元旦運價喊漲 1,500 美元，長榮、陽明"), ("tw", "1303", "南亞", "《投信賣超7-2》南亞(8218)、華航(7896)"),
+           ("tw", "2027", "大成鋼", "大成鋼法說：關稅影響"), ("tw", "3406", "玉晶光", "玉晶光11月營收"), ("tw", "9911", "櫻花", "櫻花11月營收年增5%"),
+           ("us", "BKE", "Buckle", "Buckle (BKE) reports November net sales"), ("us", "MU", "Micron Technology", "Micron Technology: MaryAnn Wright Sells $4 Million In Stock")]
+    for x in no:
+        assert not H(*x), x
+    for x in yes:
+        assert H(*x), x
+
+
+def _pending(n):
+    return [{"kind": "media", "key": f"k{i}", "market": "tw", "codes": ["2344"] if i == 0 else [], "label": "產業：記憶體", "time": "2026-11-13 20:00",
+             "title": f"標題{i}", "source": "某報", "_level": "注意", "_ai": {}} for i in range(n)]
+
+
+def test_digest_reads_content_and_pauses_when_ai_down():
+    sp = Path(tempfile.mkdtemp()) / "st.json"
+    st = {"ann_seen": ["x"], "news_seen": [], "pending": _pending(14), "last_media": "2026-11-14 08:59:00"}
+    sp.write_text(json.dumps(st))
+    sent = []
+    send = lambda s, t, line_text=None: sent.append((s, t, line_text)) or True   # noqa: E731
+
+    class Quiet(HTTP):
+        def post(self, url, json=None, **kw):
+            return R({"result": {"data": []}})
+
+    def go(hm, ai):
+        return N.run(sp, pd.Timestamp(f"2026-11-14 {hm}", tz="Asia/Taipei"), SITE, "o/r", send=send, http=Quiet(),
+                     fetch_news=lambda *a, **k: [], W=_W(), ai_runner=ai)
+
+    def expired(prompt):
+        raise RuntimeError("Failed to authenticate: this login reached its time limit")
+    go("09:00", expired)
+    assert len(sent) == 1 and "auth login" in sent[0][2] and "標題1" not in sent[0][1] + sent[0][2]   # 不寄沒用的標題，說明原因
+    go("09:10", expired), go("10:00", expired)
+    assert len(sent) == 1 and len(json.loads(sp.read_text())["pending"]) == 14                     # 一天只說一次、新聞留著
+    reads = []
+
+    def ai(prompt):
+        rows = json.loads(prompt.split("事件：\n", 1)[1])
+        if "逐則上網找到並讀內文" in prompt:
+            reads.append(len(rows))
+            out = [{"id": x["id"], "read": x["標題"] != "標題1", "short": f"結論{x['標題'][2:]}", "detail": ["數字 21%", "原因", "影響", "來源：某報"],
+                    "affects": []} for x in rows]
+        else:
+            out = [{"id": x["id"], "level": "略過" if x["標題"] == "標題13" else "一般", "score": 5 if x["標題"] == "標題12" else 3, "short": x["標題"],
+                    "detail": [], "affects": []} for x in rows]
+        return json.dumps({"result": json.dumps({"items": out}, ensure_ascii=False)})
+    go("14:00", ai)                                                                 # 登入修好：當天下午補寄
+    subj, mail, line = sent[-1]
+    assert len(sent) == 2 and reads == [5, 5] and "結論12" in line and "・數字 21%" in line
+    assert line.index("結論12") < line.index("結論0") < line.index("結論2")             # 重要的、持股的排前面
+    assert "結論1：" not in line and "另有 4 則" in line and "【注意】" in subj
+    go("14:40", ai)
+    assert len(sent) == 2
+
+
 if __name__ == "__main__":
     ok = 0
     for name, fn in list(globals().items()):
