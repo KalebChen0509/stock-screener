@@ -1,0 +1,431 @@
+2027-01-02 02:52:01,371 INFO screener: price tickers: 6635 (+ TW alternate suffix: 0 known, 0 to try)
+2027-01-02 02:52:02,663 ERROR yfinance: $1262.TW: possibly delisted; no timezone found
+2027-01-02 02:52:03,332 ERROR yfinance: $1311.TW: possibly delisted; no timezone found
+2027-01-02 02:52:04,397 ERROR yfinance: $1469.TW: possibly delisted; no timezone found
+2027-01-02 02:52:05,504 ERROR yfinance: $1230.TW: possibly delisted; no timezone found
+2027-01-02 02:52:06,295 ERROR yfinance: $1507.TW: possibly delisted; no timezone found
+2027-01-02 02:52:06,757 ERROR yfinance: $1107.TW: possibly delisted; no timezone found
+2027-01-02 02:52:07,290 ERROR yfinance: $1520.TW: possibly delisted; no timezone found
+2027-01-02 02:52:07,842 ERROR yfinance: $1523.TW: possibly delisted; no timezone found
+2027-01-02 02:52:08,887 ERROR yfinance: 
+9 Failed downloads:
+2027-01-02 02:52:08,887 ERROR yfinance: ['1258.TWO']: OperationalError('database is locked')
+2027-01-02 02:52:08,887 ERROR yfinance: ['1262.TW', '1311.TW', '1469.TW', '1230.TW', '1507.TW', '1107.TW', '1520.TW', '1523.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:09,081 INFO screener: monthly prices 150/6635
+2027-01-02 02:52:10,283 ERROR yfinance: $1592.TW: possibly delisted; no timezone found
+2027-01-02 02:52:10,771 ERROR yfinance: $1589.TW: possibly delisted; no timezone found
+2027-01-02 02:52:11,292 ERROR yfinance: $1701.TW: possibly delisted; no timezone found
+2027-01-02 02:52:11,679 ERROR yfinance: $1716.TW: possibly delisted; no timezone found
+2027-01-02 02:52:12,568 ERROR yfinance: $1606.TW: possibly delisted; no timezone found
+2027-01-02 02:52:13,534 ERROR yfinance: $1724.TW: possibly delisted; no timezone found
+2027-01-02 02:52:13,881 ERROR yfinance: $1715.TW: possibly delisted; no timezone found
+2027-01-02 02:52:14,650 ERROR yfinance: $1601.TW: possibly delisted; no timezone found
+2027-01-02 02:52:15,304 ERROR yfinance: $1902.TW: possibly delisted; no timezone found
+2027-01-02 02:52:16,487 ERROR yfinance: $1704.TW: possibly delisted; no timezone found
+2027-01-02 02:52:16,619 ERROR yfinance: $1613.TW: possibly delisted; no timezone found
+2027-01-02 02:52:16,631 ERROR yfinance: $1729.TW: possibly delisted; no timezone found
+2027-01-02 02:52:16,818 ERROR yfinance: 
+12 Failed downloads:
+2027-01-02 02:52:16,818 ERROR yfinance: ['1592.TW', '1589.TW', '1701.TW', '1716.TW', '1606.TW', '1724.TW', '1715.TW', '1601.TW', '1902.TW', '1704.TW', '1613.TW', '1729.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:16,929 INFO screener: monthly prices 300/6635
+2027-01-02 02:52:18,717 ERROR yfinance: $2350.TW: possibly delisted; no timezone found
+2027-01-02 02:52:19,444 ERROR yfinance: $2325.TW: possibly delisted; no timezone found
+2027-01-02 02:52:19,451 ERROR yfinance: $2315.TW: possibly delisted; no timezone found
+2027-01-02 02:52:20,232 ERROR yfinance: $2418.TW: possibly delisted; no timezone found
+2027-01-02 02:52:20,544 ERROR yfinance: $2437.TW: possibly delisted; no timezone found
+2027-01-02 02:52:20,547 ERROR yfinance: $2396.TW: possibly delisted; no timezone found
+2027-01-02 02:52:20,940 ERROR yfinance: $2411.TW: possibly delisted; no timezone found
+2027-01-02 02:52:20,941 ERROR yfinance: $2311.TW: possibly delisted; no timezone found
+2027-01-02 02:52:21,442 ERROR yfinance: $2358.TW: possibly delisted; no timezone found
+2027-01-02 02:52:21,468 ERROR yfinance: $2403.TW: possibly delisted; no timezone found
+2027-01-02 02:52:21,661 ERROR yfinance: $2341.TW: possibly delisted; no timezone found
+2027-01-02 02:52:23,251 ERROR yfinance: $2381.TW: possibly delisted; no timezone found
+2027-01-02 02:52:23,258 ERROR yfinance: $2443.TW: possibly delisted; no timezone found
+2027-01-02 02:52:23,470 ERROR yfinance: $2391.TW: possibly delisted; no timezone found
+2027-01-02 02:52:23,806 ERROR yfinance: $2384.TW: possibly delisted; no timezone found
+2027-01-02 02:52:23,983 ERROR yfinance: $2361.TW: possibly delisted; no timezone found
+2027-01-02 02:52:24,596 ERROR yfinance: $2336.TW: possibly delisted; no timezone found
+2027-01-02 02:52:24,933 ERROR yfinance: 
+17 Failed downloads:
+2027-01-02 02:52:24,933 ERROR yfinance: ['2350.TW', '2325.TW', '2315.TW', '2418.TW', '2437.TW', '2396.TW', '2411.TW', '2311.TW', '2358.TW', '2403.TW', '2341.TW', '2381.TW', '2443.TW', '2391.TW', '2384.TW', '2361.TW', '2336.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:25,044 INFO screener: monthly prices 450/6635
+2027-01-02 02:52:26,312 ERROR yfinance: $2447.TW: possibly delisted; no timezone found
+2027-01-02 02:52:26,527 ERROR yfinance: $2448.TW: possibly delisted; no timezone found
+2027-01-02 02:52:27,029 ERROR yfinance: $2479.TW: possibly delisted; no timezone found
+2027-01-02 02:52:27,737 ERROR yfinance: $2807.TW: possibly delisted; no timezone found
+2027-01-02 02:52:28,239 ERROR yfinance: $2831.TW: possibly delisted; no timezone found
+2027-01-02 02:52:28,248 ERROR yfinance: $2463.TW: possibly delisted; no timezone found
+2027-01-02 02:52:28,639 ERROR yfinance: $2446.TW: possibly delisted; no timezone found
+2027-01-02 02:52:28,641 ERROR yfinance: $2494.TW: possibly delisted; no timezone found
+2027-01-02 02:52:29,407 ERROR yfinance: $2475.TW: possibly delisted; no timezone found
+2027-01-02 02:52:30,276 ERROR yfinance: $2469.TW: possibly delisted; no timezone found
+2027-01-02 02:52:30,464 ERROR yfinance: $2827.TW: possibly delisted; no timezone found
+2027-01-02 02:52:30,494 ERROR yfinance: $2809.TW: possibly delisted; no timezone found
+2027-01-02 02:52:31,400 ERROR yfinance: $2823.TW: possibly delisted; no timezone found
+2027-01-02 02:52:31,655 ERROR yfinance: $2499.TW: possibly delisted; no timezone found
+2027-01-02 02:52:32,457 ERROR yfinance: $2526.TW: possibly delisted; no timezone found
+2027-01-02 02:52:32,668 ERROR yfinance: $2452.TW: possibly delisted; no timezone found
+2027-01-02 02:52:33,111 ERROR yfinance: $2473.TW: possibly delisted; no timezone found
+2027-01-02 02:52:33,149 ERROR yfinance: $2456.TW: possibly delisted; no timezone found
+2027-01-02 02:52:33,491 ERROR yfinance: 
+18 Failed downloads:
+2027-01-02 02:52:33,492 ERROR yfinance: ['2447.TW', '2448.TW', '2479.TW', '2807.TW', '2831.TW', '2463.TW', '2446.TW', '2494.TW', '2475.TW', '2469.TW', '2827.TW', '2809.TW', '2823.TW', '2499.TW', '2526.TW', '2452.TW', '2473.TW', '2456.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:33,604 INFO screener: monthly prices 600/6635
+2027-01-02 02:52:35,479 ERROR yfinance: $2841.TW: possibly delisted; no timezone found
+2027-01-02 02:52:35,579 ERROR yfinance: $3020.TW: possibly delisted; no timezone found
+2027-01-02 02:52:36,058 ERROR yfinance: $3007.TW: possibly delisted; no timezone found
+2027-01-02 02:52:37,256 ERROR yfinance: $2856.TW: possibly delisted; no timezone found
+2027-01-02 02:52:37,706 ERROR yfinance: $3061.TW: possibly delisted; no timezone found
+2027-01-02 02:52:37,842 ERROR yfinance: $3089.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:38,079 ERROR yfinance: $3080.TW: possibly delisted; no timezone found
+2027-01-02 02:52:38,174 ERROR yfinance: $3009.TW: possibly delisted; no timezone found
+2027-01-02 02:52:38,181 ERROR yfinance: $2847.TW: possibly delisted; no timezone found
+2027-01-02 02:52:38,187 ERROR yfinance: $3053.TW: possibly delisted; no timezone found
+2027-01-02 02:52:38,387 ERROR yfinance: $3144.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:38,781 ERROR yfinance: $2837.TW: possibly delisted; no timezone found
+2027-01-02 02:52:39,141 ERROR yfinance: $2888.TW: possibly delisted; no timezone found
+2027-01-02 02:52:39,293 ERROR yfinance: $3142.TW: possibly delisted; no timezone found
+2027-01-02 02:52:39,482 ERROR yfinance: $3063.TW: possibly delisted; no timezone found
+2027-01-02 02:52:39,931 ERROR yfinance: $2867.TW: possibly delisted; no timezone found
+2027-01-02 02:52:40,098 ERROR yfinance: $2936.TW: possibly delisted; no timezone found
+2027-01-02 02:52:40,101 ERROR yfinance: $2854.TW: possibly delisted; no timezone found
+2027-01-02 02:52:40,466 ERROR yfinance: $2928.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:40,831 ERROR yfinance: $2833.TW: possibly delisted; no timezone found
+2027-01-02 02:52:41,123 ERROR yfinance: 
+20 Failed downloads:
+2027-01-02 02:52:41,123 ERROR yfinance: ['2841.TW', '3020.TW', '3007.TW', '2856.TW', '3061.TW', '3089.TWO', '3080.TW', '3009.TW', '2847.TW', '3053.TW', '3144.TWO', '2837.TW', '2888.TW', '3142.TW', '3063.TW', '2867.TW', '2936.TW', '2854.TW', '2928.TWO', '2833.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:41,233 INFO screener: monthly prices 750/6635
+2027-01-02 02:52:42,483 ERROR yfinance: $3454.TW: possibly delisted; no timezone found
+2027-01-02 02:52:42,623 ERROR yfinance: $3534.TW: possibly delisted; no timezone found
+2027-01-02 02:52:43,293 ERROR yfinance: $3202.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:44,078 ERROR yfinance: $3315.TW: possibly delisted; no timezone found
+2027-01-02 02:52:44,402 ERROR yfinance: $3474.TW: possibly delisted; no timezone found
+2027-01-02 02:52:44,405 ERROR yfinance: $3271.TW: possibly delisted; no timezone found
+2027-01-02 02:52:45,360 ERROR yfinance: $3426.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:45,526 ERROR yfinance: $3514.TW: possibly delisted; no timezone found
+2027-01-02 02:52:47,060 ERROR yfinance: $3367.TW: possibly delisted; no timezone found
+2027-01-02 02:52:48,600 ERROR yfinance: $3214.TW: possibly delisted; no timezone found
+2027-01-02 02:52:48,947 ERROR yfinance: $3519.TW: possibly delisted; no timezone found
+2027-01-02 02:52:48,951 ERROR yfinance: $3383.TW: possibly delisted; no timezone found
+2027-01-02 02:52:48,978 ERROR yfinance: 
+12 Failed downloads:
+2027-01-02 02:52:48,978 ERROR yfinance: ['3454.TW', '3534.TW', '3202.TWO', '3315.TW', '3474.TW', '3271.TW', '3426.TWO', '3514.TW', '3367.TW', '3214.TW', '3519.TW', '3383.TW']: possibly delisted; no timezone found
+2027-01-02 02:52:49,092 INFO screener: monthly prices 900/6635
+2027-01-02 02:52:50,465 ERROR yfinance: $3697.TW: possibly delisted; no timezone found
+2027-01-02 02:52:50,841 ERROR yfinance: $4152.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:51,375 ERROR yfinance: $3642.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:52,162 ERROR yfinance: $3698.TW: possibly delisted; no timezone found
+2027-01-02 02:52:52,480 ERROR yfinance: $4130.TWO: possibly delisted; no timezone found
+2027-01-02 02:52:53,218 ERROR yfinance: $3682.TW: possibly delisted; no timezone found
+2027-01-02 02:52:53,527 ERROR yfinance: $3598.TW: possibly delisted; no timezone found
+2027-01-02 02:52:54,028 ERROR yfinance: $3599.TW: possibly delisted; no timezone found
+2027-01-02 02:52:54,035 ERROR yfinance: $3559.TW: possibly delisted; no timezone found
+2027-01-02 02:52:54,772 ERROR yfinance: $4144.TW: possibly delisted; no timezone found
+2027-01-02 02:52:54,780 ERROR yfinance: $3561.TW: possibly delisted; no timezone found
+2027-01-02 02:52:55,812 ERROR yfinance: $3638.TW: possibly delisted; no timezone found
+2027-01-02 02:52:56,132 ERROR yfinance: $3584.TW: possibly delisted; no timezone found
+2027-01-02 02:52:56,989 ERROR yfinance: $4141.TW: possibly delisted; no timezone found
+2027-01-02 02:52:57,641 ERROR yfinance: $3573.TW: possibly delisted; no timezone found
+2027-01-02 02:52:58,283 ERROR yfinance: $3536.TW: possibly delisted; no timezone found
+2027-01-02 02:52:58,934 ERROR yfinance: $3614.TW: possibly delisted; no timezone found
+2027-01-02 02:52:59,817 ERROR yfinance: $3579.TW: possibly delisted; no timezone found
+2027-01-02 02:52:59,946 ERROR yfinance: 
+18 Failed downloads:
+2027-01-02 02:52:59,946 ERROR yfinance: ['3697.TW', '4152.TWO', '3642.TWO', '3698.TW', '4130.TWO', '3682.TW', '3598.TW', '3599.TW', '3559.TW', '4144.TW', '3561.TW', '3638.TW', '3584.TW', '4141.TW', '3573.TW', '3536.TW', '3614.TW', '3579.TW']: possibly delisted; no timezone found
+2027-01-02 02:53:00,055 INFO screener: monthly prices 1050/6635
+2027-01-02 02:53:01,387 ERROR yfinance: $4725.TW: possibly delisted; no timezone found
+2027-01-02 02:53:03,830 ERROR yfinance: $4733.TW: possibly delisted; no timezone found
+2027-01-02 02:53:05,084 ERROR yfinance: $4803.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:05,432 ERROR yfinance: $4712.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:06,150 ERROR yfinance: $4429.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:09,559 ERROR yfinance: 
+5 Failed downloads:
+2027-01-02 02:53:09,559 ERROR yfinance: ['4725.TW', '4733.TW', '4803.TWO', '4712.TWO', '4429.TWO']: possibly delisted; no timezone found
+2027-01-02 02:53:09,677 INFO screener: monthly prices 1200/6635
+2027-01-02 02:53:11,136 ERROR yfinance: $5264.TW: possibly delisted; no timezone found
+2027-01-02 02:53:11,138 ERROR yfinance: $4945.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:11,969 ERROR yfinance: $5259.TW: possibly delisted; no timezone found
+2027-01-02 02:53:12,172 ERROR yfinance: $4984.TW: possibly delisted; no timezone found
+2027-01-02 02:53:12,273 ERROR yfinance: $5281.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:12,274 ERROR yfinance: $4944.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:13,316 ERROR yfinance: $5102.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:13,889 ERROR yfinance: $5280.TW: possibly delisted; no timezone found
+2027-01-02 02:53:14,542 ERROR yfinance: $5304.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:15,093 ERROR yfinance: $5371.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:15,420 ERROR yfinance: $5305.TW: possibly delisted; no timezone found
+2027-01-02 02:53:16,722 ERROR yfinance: $5349.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:16,988 ERROR yfinance: $4987.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:17,132 ERROR yfinance: $5383.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:17,304 ERROR yfinance: 
+14 Failed downloads:
+2027-01-02 02:53:17,304 ERROR yfinance: ['5264.TW', '4945.TWO', '5259.TW', '4984.TW', '5281.TWO', '4944.TWO', '5102.TWO', '5280.TW', '5304.TWO', '5371.TWO', '5305.TW', '5349.TWO', '4987.TWO', '5383.TWO']: possibly delisted; no timezone found
+2027-01-02 02:53:17,417 INFO screener: monthly prices 1350/6635
+2027-01-02 02:53:18,971 ERROR yfinance: $5854.TW: possibly delisted; no timezone found
+2027-01-02 02:53:20,191 ERROR yfinance: $6004.TW: possibly delisted; no timezone found
+2027-01-02 02:53:20,519 ERROR yfinance: $6012.TW: possibly delisted; no timezone found
+2027-01-02 02:53:20,795 ERROR yfinance: $6131.TW: possibly delisted; no timezone found
+2027-01-02 02:53:21,498 ERROR yfinance: $6119.TW: possibly delisted; no timezone found
+2027-01-02 02:53:22,165 ERROR yfinance: $6172.TW: possibly delisted; no timezone found
+2027-01-02 02:53:23,228 ERROR yfinance: $5820.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:25,165 ERROR yfinance: $6145.TW: possibly delisted; no timezone found
+2027-01-02 02:53:25,166 ERROR yfinance: 
+8 Failed downloads:
+2027-01-02 02:53:25,166 ERROR yfinance: ['5854.TW', '6004.TW', '6012.TW', '6131.TW', '6119.TW', '6172.TW', '5820.TWO', '6145.TW']: possibly delisted; no timezone found
+2027-01-02 02:53:25,281 INFO screener: monthly prices 1500/6635
+2027-01-02 02:53:27,054 ERROR yfinance: $6288.TW: possibly delisted; no timezone found
+2027-01-02 02:53:27,248 ERROR yfinance: $6457.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:27,589 ERROR yfinance: $6287.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:27,771 ERROR yfinance: $6251.TW: possibly delisted; no timezone found
+2027-01-02 02:53:28,713 ERROR yfinance: $6238.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:29,082 ERROR yfinance: $6514.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:29,307 ERROR yfinance: $6286.TW: possibly delisted; no timezone found
+2027-01-02 02:53:30,325 ERROR yfinance: $6422.TW: possibly delisted; no timezone found
+2027-01-02 02:53:31,140 ERROR yfinance: $6497.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:31,158 ERROR yfinance: $6404.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:31,454 ERROR yfinance: $6255.TW: possibly delisted; no timezone found
+2027-01-02 02:53:32,089 ERROR yfinance: $6452.TW: possibly delisted; no timezone found
+2027-01-02 02:53:32,190 ERROR yfinance: $6280.TW: possibly delisted; no timezone found
+2027-01-02 02:53:32,229 ERROR yfinance: $6247.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:32,639 ERROR yfinance: $6289.TW: possibly delisted; no timezone found
+2027-01-02 02:53:33,416 ERROR yfinance: 
+15 Failed downloads:
+2027-01-02 02:53:33,416 ERROR yfinance: ['6288.TW', '6457.TWO', '6287.TWO', '6251.TW', '6238.TWO', '6514.TWO', '6286.TW', '6422.TW', '6497.TWO', '6404.TWO', '6255.TW', '6452.TW', '6280.TW', '6247.TWO', '6289.TW']: possibly delisted; no timezone found
+2027-01-02 02:53:33,528 INFO screener: monthly prices 1650/6635
+2027-01-02 02:53:34,943 ERROR yfinance: $6806.TW: possibly delisted; no timezone found
+2027-01-02 02:53:36,770 ERROR yfinance: $6747.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:37,287 ERROR yfinance: $6594.TWO: possibly delisted; no timezone found
+2027-01-02 02:53:39,209 ERROR yfinance: $6702.TW: possibly delisted; no timezone found
+2027-01-02 02:53:40,193 ERROR yfinance: 
+6 Failed downloads:
+2027-01-02 02:53:40,193 ERROR yfinance: ['6806.TW', '6747.TWO', '6594.TWO', '6702.TW']: possibly delisted; no timezone found
+2027-01-02 02:53:40,193 ERROR yfinance: ['6862.TW', '6754.TW']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2027-01-02 02:53:40,345 INFO screener: monthly prices 1800/6635
+2027-01-02 02:53:47,000 INFO screener: monthly prices 1950/6635
+2027-01-02 02:53:51,992 ERROR yfinance: 
+124 Failed downloads:
+2027-01-02 02:53:51,992 ERROR yfinance: ['8008.TW', '8163.TW', '8086.TWO', '8054.TWO', '8068.TWO', '8467.TW', '8096.TWO', '8045.TW', '8042.TWO', '8071.TWO', '8432.TWO', '8171.TWO', '8476.TW', '8354.TWO', '8446.TWO', '8438.TW', '8433.TWO', '8081.TW', '8039.TW', '8463.TW', '8436.TWO', '8107.TWO', '8150.TW', '8342.TWO', '8374.TW', '8047.TWO', '8046.TW', '8059.TWO', '8213.TW', '8423.TWO', '8249.TW', '8121.TWO', '8411.TW', '8289.TWO', '8067.TWO', '8182.TWO', '7901.TW', '8112.TW', '8093.TWO', '8027.TWO', '8415.TWO', '8176.TWO', '8040.TWO', '8401.TWO', '8087.TWO', '8420.TWO', '8201.TW', '8016.TW', '8478.TW', '8111.TWO', '8422.TW', '8091.TWO', '8083.TWO', '8431.TWO', '8410.TWO', '8464.TW', '8440.TWO', '8255.TWO', '8473.TW', '8341.TW', '8155.TWO', '8429.TW', '8455.TWO', '8222.TW', '8110.TW', '8074.TWO', '8114.TW', '8199.TW', '8383.TWO', '8480.TW', '8279.TWO', '8437.TWO', '8033.TW', '8103.TW', '8078.TW', '8210.TW', '8049.TWO', '8466.TW', '8072.TW', '8358.TWO', '8418.TWO', '8101.TW', '8092.TWO', '8038.TWO', '8424.TWO', '8080.TWO', '8227.TWO', '8426.TWO', '8240.TWO', '8277.TWO', '8050.TWO', '8454.TW', '8034.TWO', '8048.TWO', '8215.TW', '8406.TWO', '8076.TWO', '8427.TW', '8028.TW', '8234.TWO', '8077.TWO', '8421.TWO', '8070.TW', '8088.TWO', '8390.TWO', '8044.TWO', '8299.TWO', '8416.TWO', '8403.TWO', '8085.TWO', '8066.TWO', '8462.TW', '8183.TWO', '8058.TW', '8084.TWO', '8162.TW', '8409.TWO', '8064.TWO', '8099.TWO', '8443.TW', '8444.TWO', '8291.TWO', '8271.TW', '8450.TWO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2027-01-02 02:53:52,055 INFO screener: monthly prices 2100/6635
+2027-01-02 02:53:57,705 ERROR yfinance: 
+98 Failed downloads:
+2027-01-02 02:53:57,706 ERROR yfinance: ['9915.TW', '9960.TWO', '9934.TW', 'ACAA', 'ACIC', 'ACT', '8487.TW', '9926.TW', '8929.TWO', 'ABM', 'AAC', 'ABCL', 'ABR', '8499.TW', '9910.TW', '9927.TW', '9955.TW', 'ABX', 'AAP', '9938.TW', '8933.TWO', 'ACLS', '8938.TWO', 'AAPL', 'ACHC', 'ACHR', '8923.TWO', '9935.TW', 'ADAM', '9937.TW', '8942.TWO', 'AACO', '9941.TW', '8935.TWO', 'ABBV', 'ACET', 'ACRE', 'ACCS', '9911.TW', '8497.TW', 'AACP', 'ACN', 'AAME', 'ACEL', '8927.TWO', 'ACGL', 'ADBT', 'ACTG', 'ACRV', '9801.TW', 'ABVC', 'ACFN', '8488.TW', 'AB', 'ABCB', '9802.TW', 'ABEO', '9904.TW', 'ABG', '8932.TWO', 'ADC', '8931.TWO', '9908.TW', 'AAOI', 'AAL', 'ACAD', 'AARD', 'ACNB', '9928.TW', '9962.TWO', '9922.TW', '8941.TWO', 'ABOS', 'AATD', 'ABT', 'ACCO', '8940.TW', '9951.TWO', 'ABTC', '8489.TWO', '9917.TW', 'ACON', 'A', '8482.TW', '9929.TW', '9930.TW', '8930.TWO', 'ACM', 'ACMR', '9906.TW', 'ACIW', '9919.TW', '9940.TW', '8934.TWO', '9933.TW', 'ACI', 'AD', 'ACGC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2027-01-02 02:53:57,784 INFO screener: monthly prices 2250/6635
+2027-01-02 02:54:04,594 INFO screener: monthly prices 2400/6635
+2027-01-02 02:54:11,516 INFO screener: monthly prices 2550/6635
+2027-01-02 02:54:21,040 INFO screener: monthly prices 2700/6635
+2027-01-02 02:54:30,476 INFO screener: monthly prices 2850/6635
+2027-01-02 02:54:40,013 INFO screener: monthly prices 3000/6635
+2027-01-02 02:54:49,531 INFO screener: monthly prices 3150/6635
+2027-01-02 02:54:59,007 INFO screener: monthly prices 3300/6635
+2027-01-02 02:55:08,486 INFO screener: monthly prices 3450/6635
+2027-01-02 02:55:17,900 INFO screener: monthly prices 3600/6635
+2027-01-02 02:55:27,105 INFO screener: monthly prices 3750/6635
+2027-01-02 02:55:36,535 INFO screener: monthly prices 3900/6635
+2027-01-02 02:55:46,093 INFO screener: monthly prices 4050/6635
+2027-01-02 02:55:55,579 INFO screener: monthly prices 4200/6635
+2027-01-02 02:56:04,831 INFO screener: monthly prices 4350/6635
+2027-01-02 02:56:14,143 INFO screener: monthly prices 4500/6635
+2027-01-02 02:56:23,657 INFO screener: monthly prices 4650/6635
+2027-01-02 02:56:32,998 INFO screener: monthly prices 4800/6635
+2027-01-02 02:56:42,553 INFO screener: monthly prices 4950/6635
+2027-01-02 02:56:51,870 INFO screener: monthly prices 5100/6635
+2027-01-02 02:57:01,397 INFO screener: monthly prices 5250/6635
+2027-01-02 02:57:10,953 INFO screener: monthly prices 5400/6635
+2027-01-02 02:57:20,145 INFO screener: monthly prices 5550/6635
+2027-01-02 02:57:29,606 INFO screener: monthly prices 5700/6635
+2027-01-02 02:57:38,974 INFO screener: monthly prices 5850/6635
+2027-01-02 02:57:48,465 INFO screener: monthly prices 6000/6635
+2027-01-02 02:57:57,840 INFO screener: monthly prices 6150/6635
+2027-01-02 02:58:07,208 INFO screener: monthly prices 6300/6635
+2027-01-02 02:58:16,453 INFO screener: monthly prices 6450/6635
+2027-01-02 02:58:26,112 INFO screener: monthly prices 6600/6635
+2027-01-02 02:58:29,123 INFO screener: monthly prices 6635/6635
+2027-01-02 02:58:30,127 INFO screener: prices: 376 tickers failed, retrying once after 30s
+2027-01-02 02:59:00,514 ERROR yfinance: $1592.TW: possibly delisted; no timezone found
+2027-01-02 02:59:00,524 ERROR yfinance: $2469.TW: possibly delisted; no timezone found
+2027-01-02 02:59:00,525 ERROR yfinance: $1258.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:00,529 ERROR yfinance: $2447.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,015 ERROR yfinance: $2384.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,025 ERROR yfinance: $2494.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,026 ERROR yfinance: $2446.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,029 ERROR yfinance: $2499.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,305 ERROR yfinance: $1715.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,311 ERROR yfinance: $2361.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,314 ERROR yfinance: $1606.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,316 ERROR yfinance: $2448.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,566 ERROR yfinance: $1262.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,575 ERROR yfinance: $1589.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,581 ERROR yfinance: $1230.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,582 ERROR yfinance: $1902.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,846 ERROR yfinance: $2418.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,859 ERROR yfinance: $1469.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,861 ERROR yfinance: $2437.TW: possibly delisted; no timezone found
+2027-01-02 02:59:01,862 ERROR yfinance: $1523.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,103 ERROR yfinance: $2350.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,107 ERROR yfinance: $2396.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,113 ERROR yfinance: $1507.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,113 ERROR yfinance: $1701.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,354 ERROR yfinance: $2479.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,361 ERROR yfinance: $2311.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,365 ERROR yfinance: $2475.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,367 ERROR yfinance: $2411.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,601 ERROR yfinance: $2452.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,613 ERROR yfinance: $1311.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,623 ERROR yfinance: $2336.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,625 ERROR yfinance: $1601.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,857 ERROR yfinance: $2358.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,868 ERROR yfinance: $1107.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,941 ERROR yfinance: $1716.TW: possibly delisted; no timezone found
+2027-01-02 02:59:02,989 ERROR yfinance: $2403.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,124 ERROR yfinance: $2456.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,132 ERROR yfinance: $2443.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,133 ERROR yfinance: $2473.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,366 ERROR yfinance: $2381.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,368 ERROR yfinance: $2341.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,619 ERROR yfinance: $2391.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,625 ERROR yfinance: $2315.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,630 ERROR yfinance: $1724.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,812 ERROR yfinance: $2325.TW: possibly delisted; no timezone found
+2027-01-02 02:59:03,861 ERROR yfinance: $1704.TW: possibly delisted; no timezone found
+2027-01-02 02:59:04,000 ERROR yfinance: $2463.TW: possibly delisted; no timezone found
+2027-01-02 02:59:04,001 ERROR yfinance: $1729.TW: possibly delisted; no timezone found
+2027-01-02 02:59:04,154 ERROR yfinance: $1520.TW: possibly delisted; no timezone found
+2027-01-02 02:59:04,157 ERROR yfinance: $1613.TW: possibly delisted; no timezone found
+2027-01-02 02:59:04,158 ERROR yfinance: 
+50 Failed downloads:
+2027-01-02 02:59:04,158 ERROR yfinance: ['1592.TW', '2469.TW', '1258.TWO', '2447.TW', '2384.TW', '2494.TW', '2446.TW', '2499.TW', '1715.TW', '2361.TW', '1606.TW', '2448.TW', '1262.TW', '1589.TW', '1230.TW', '1902.TW', '2418.TW', '1469.TW', '2437.TW', '1523.TW', '2350.TW', '2396.TW', '1507.TW', '1701.TW', '2479.TW', '2311.TW', '2475.TW', '2411.TW', '2452.TW', '1311.TW', '2336.TW', '1601.TW', '2358.TW', '1107.TW', '1716.TW', '2403.TW', '2456.TW', '2443.TW', '2473.TW', '2381.TW', '2341.TW', '2391.TW', '2315.TW', '1724.TW', '2325.TW', '1704.TW', '2463.TW', '1729.TW', '1520.TW', '1613.TW']: possibly delisted; no timezone found
+2027-01-02 02:59:06,534 ERROR yfinance: $3573.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,536 ERROR yfinance: $3063.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,537 ERROR yfinance: $3682.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,543 ERROR yfinance: $3454.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,800 ERROR yfinance: $2809.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,811 ERROR yfinance: $3474.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,812 ERROR yfinance: $3080.TW: possibly delisted; no timezone found
+2027-01-02 02:59:06,880 ERROR yfinance: $2827.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,077 ERROR yfinance: $3009.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,085 ERROR yfinance: $3053.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,088 ERROR yfinance: $2847.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,090 ERROR yfinance: $3144.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:07,348 ERROR yfinance: $3534.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,349 ERROR yfinance: $3536.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,350 ERROR yfinance: $3271.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,371 ERROR yfinance: $3598.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,685 ERROR yfinance: $2854.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,686 ERROR yfinance: $3638.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,687 ERROR yfinance: $2867.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,693 ERROR yfinance: $2936.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,962 ERROR yfinance: $3642.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:07,964 ERROR yfinance: $3559.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,965 ERROR yfinance: $3584.TW: possibly delisted; no timezone found
+2027-01-02 02:59:07,969 ERROR yfinance: $2928.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:08,233 ERROR yfinance: $3599.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,236 ERROR yfinance: $2526.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,240 ERROR yfinance: $2841.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,243 ERROR yfinance: $2837.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,497 ERROR yfinance: $3020.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,500 ERROR yfinance: $3367.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,504 ERROR yfinance: $3614.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,506 ERROR yfinance: $3202.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:08,775 ERROR yfinance: $2856.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,775 ERROR yfinance: $3426.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:08,777 ERROR yfinance: $2888.TW: possibly delisted; no timezone found
+2027-01-02 02:59:08,817 ERROR yfinance: $3214.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,045 ERROR yfinance: $3514.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,048 ERROR yfinance: $2807.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,051 ERROR yfinance: $3561.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,056 ERROR yfinance: $2833.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,353 ERROR yfinance: $2823.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,355 ERROR yfinance: $3007.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,358 ERROR yfinance: $3142.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,359 ERROR yfinance: $3061.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,609 ERROR yfinance: $3579.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,623 ERROR yfinance: $3089.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:09,624 ERROR yfinance: $3383.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,628 ERROR yfinance: $2831.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,864 ERROR yfinance: $3519.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,881 ERROR yfinance: $3315.TW: possibly delisted; no timezone found
+2027-01-02 02:59:09,882 ERROR yfinance: 
+50 Failed downloads:
+2027-01-02 02:59:09,882 ERROR yfinance: ['3573.TW', '3063.TW', '3682.TW', '3454.TW', '2809.TW', '3474.TW', '3080.TW', '2827.TW', '3009.TW', '3053.TW', '2847.TW', '3144.TWO', '3534.TW', '3536.TW', '3271.TW', '3598.TW', '2854.TW', '3638.TW', '2867.TW', '2936.TW', '3642.TWO', '3559.TW', '3584.TW', '2928.TWO', '3599.TW', '2526.TW', '2841.TW', '2837.TW', '3020.TW', '3367.TW', '3614.TW', '3202.TWO', '2856.TW', '3426.TWO', '2888.TW', '3214.TW', '3514.TW', '2807.TW', '3561.TW', '2833.TW', '2823.TW', '3007.TW', '3142.TW', '3061.TW', '3579.TW', '3089.TWO', '3383.TW', '2831.TW', '3519.TW', '3315.TW']: possibly delisted; no timezone found
+2027-01-02 02:59:12,191 ERROR yfinance: $3697.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,194 ERROR yfinance: $6702.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,206 ERROR yfinance: $4712.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:12,207 ERROR yfinance: $4725.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,506 ERROR yfinance: $6238.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:12,515 ERROR yfinance: $4945.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:12,517 ERROR yfinance: $4733.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,545 ERROR yfinance: $6172.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,760 ERROR yfinance: $5264.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,763 ERROR yfinance: $6452.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,769 ERROR yfinance: $6012.TW: possibly delisted; no timezone found
+2027-01-02 02:59:12,777 ERROR yfinance: $5854.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,089 ERROR yfinance: $4152.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,090 ERROR yfinance: $6280.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,096 ERROR yfinance: $6514.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,099 ERROR yfinance: $6247.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,342 ERROR yfinance: $5102.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,343 ERROR yfinance: $5371.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,350 ERROR yfinance: $6131.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,354 ERROR yfinance: $4429.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,601 ERROR yfinance: $6422.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,604 ERROR yfinance: $6288.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,616 ERROR yfinance: $6286.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,631 ERROR yfinance: $6289.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,927 ERROR yfinance: $6457.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,929 ERROR yfinance: $5305.TW: possibly delisted; no timezone found
+2027-01-02 02:59:13,936 ERROR yfinance: $6594.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:13,948 ERROR yfinance: $5349.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,190 ERROR yfinance: $6287.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,197 ERROR yfinance: $5259.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,207 ERROR yfinance: $6119.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,208 ERROR yfinance: $5280.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,445 ERROR yfinance: $4987.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,450 ERROR yfinance: $3698.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,459 ERROR yfinance: $6251.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,463 ERROR yfinance: $5820.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,714 ERROR yfinance: $5383.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,716 ERROR yfinance: $6404.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,724 ERROR yfinance: $4141.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,726 ERROR yfinance: $4984.TW: possibly delisted; no timezone found
+2027-01-02 02:59:14,965 ERROR yfinance: $5281.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,970 ERROR yfinance: $6497.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:14,977 ERROR yfinance: $4130.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:15,002 ERROR yfinance: $4944.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:15,228 ERROR yfinance: $5304.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:15,231 ERROR yfinance: $4803.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:15,236 ERROR yfinance: $6004.TW: possibly delisted; no timezone found
+2027-01-02 02:59:15,239 ERROR yfinance: $6145.TW: possibly delisted; no timezone found
+2027-01-02 02:59:15,486 ERROR yfinance: $4144.TW: possibly delisted; no timezone found
+2027-01-02 02:59:15,487 ERROR yfinance: $6255.TW: possibly delisted; no timezone found
+2027-01-02 02:59:15,488 ERROR yfinance: 
+50 Failed downloads:
+2027-01-02 02:59:15,488 ERROR yfinance: ['3697.TW', '6702.TW', '4712.TWO', '4725.TW', '6238.TWO', '4945.TWO', '4733.TW', '6172.TW', '5264.TW', '6452.TW', '6012.TW', '5854.TW', '4152.TWO', '6280.TW', '6514.TWO', '6247.TWO', '5102.TWO', '5371.TWO', '6131.TW', '4429.TWO', '6422.TW', '6288.TW', '6286.TW', '6289.TW', '6457.TWO', '5305.TW', '6594.TWO', '5349.TWO', '6287.TWO', '5259.TW', '6119.TW', '5280.TW', '4987.TWO', '3698.TW', '6251.TW', '5820.TWO', '5383.TWO', '6404.TWO', '4141.TW', '4984.TW', '5281.TWO', '6497.TWO', '4130.TWO', '4944.TWO', '5304.TWO', '4803.TWO', '6004.TW', '6145.TW', '4144.TW', '6255.TW']: possibly delisted; no timezone found
+2027-01-02 02:59:18,293 ERROR yfinance: $6747.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:18,294 ERROR yfinance: $6806.TW: possibly delisted; no timezone found
+2027-01-02 02:59:18,763 ERROR yfinance: $8078.TW: possibly delisted; no timezone found
+2027-01-02 02:59:19,130 ERROR yfinance: $8008.TW: possibly delisted; no timezone found
+2027-01-02 02:59:20,551 ERROR yfinance: 
+4 Failed downloads:
+2027-01-02 02:59:20,551 ERROR yfinance: ['6747.TWO', '6806.TW', '8078.TW', '8008.TW']: possibly delisted; no timezone found
+2027-01-02 02:59:23,695 ERROR yfinance: $8199.TW: possibly delisted; no timezone found
+2027-01-02 02:59:24,026 ERROR yfinance: $8406.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:24,898 ERROR yfinance: $8418.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:25,193 ERROR yfinance: $8420.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:25,600 ERROR yfinance: $8183.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:25,810 ERROR yfinance: 
+5 Failed downloads:
+2027-01-02 02:59:25,810 ERROR yfinance: ['8199.TW', '8406.TWO', '8418.TWO', '8420.TWO', '8183.TWO']: possibly delisted; no timezone found
+2027-01-02 02:59:28,619 ERROR yfinance: $8497.TW: possibly delisted; no timezone found
+2027-01-02 02:59:28,867 ERROR yfinance: $8427.TW: possibly delisted; no timezone found
+2027-01-02 02:59:28,869 ERROR yfinance: $8480.TW: possibly delisted; no timezone found
+2027-01-02 02:59:29,417 ERROR yfinance: $9801.TW: possibly delisted; no timezone found
+2027-01-02 02:59:30,516 ERROR yfinance: $8934.TWO: possibly delisted; no timezone found
+2027-01-02 02:59:30,924 ERROR yfinance: 
+5 Failed downloads:
+2027-01-02 02:59:30,924 ERROR yfinance: ['8497.TW', '8427.TW', '8480.TW', '9801.TW', '8934.TWO']: possibly delisted; no timezone found
+2027-01-02 02:59:33,348 ERROR yfinance: $9922.TW: possibly delisted; no timezone found
+2027-01-02 02:59:33,624 ERROR yfinance: $9915.TW: possibly delisted; no timezone found
+2027-01-02 02:59:36,027 ERROR yfinance: 
+2 Failed downloads:
+2027-01-02 02:59:36,027 ERROR yfinance: ['9922.TW', '9915.TW']: possibly delisted; no timezone found
+2027-01-02 02:59:41,659 INFO screener: prices: retry recovered 210 of 376
+2027-01-02 02:59:55,415 INFO screener: monthly prices updated: 900860 rows, 6537 tickers

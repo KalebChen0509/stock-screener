@@ -1,0 +1,50 @@
+2027-01-02 04:51:55,868 INFO screener: tw panel: 112418 rows, 2121 companies
+2027-01-02 04:52:10,229 INFO screener: us panel: 184858 rows, 4419 companies
+/home/runner/work/stock-screener/stock-screener/screener/events.py:98: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  np.where(new["text"].str.contains(TW_WARN), "warn", "info"))
+2027-01-02 04:52:18,377 INFO screener: TW events: +79 (total 4645)
+2027-01-02 04:52:34,402 INFO screener: TW pledge ratios: 1991 companies
+2027-01-02 04:52:36,189 INFO screener: cycle phase: {'tw': '擴張', 'us': '擴張'}
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:87: RuntimeWarning: Mean of empty slice
+  xc = x - np.nanmean(x, axis=0)
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:88: RuntimeWarning: Mean of empty slice
+  mc = m - np.nanmean(m, axis=0)
+2027-01-02 04:52:36,795 INFO screener: tw: 2000 with data, 14 passed
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:87: RuntimeWarning: Mean of empty slice
+  xc = x - np.nanmean(x, axis=0)
+/home/runner/work/stock-screener/stock-screener/screener/valuation.py:88: RuntimeWarning: Mean of empty slice
+  mc = m - np.nanmean(m, axis=0)
+2027-01-02 04:52:38,212 INFO screener: us: 4341 with data, 3 passed
+2027-01-02 04:53:26,105 INFO screener: daily (backtest): fetching 114 tickers
+2027-01-02 04:53:28,381 INFO screener: daily (backtest) 100/114
+2027-01-02 04:53:29,761 INFO screener: daily (backtest) 114/114
+2027-01-02 04:53:33,117 INFO screener: paper: {'成長動能（單檔上限 10%）': -0.1071, '成長動能（上限 10%）＋月底檢查停損': -0.0906, '大盤一半＋成長動能一半': -0.0803, '核心＋衛星（動能＋財報驚喜 10 檔，衛星 30%）': -0.0865, '只買 ETF（VT50＋0050 25＋SPY 25）': -0.0568, '目前版（買進價停損15%）': -0.0709}
+2027-01-02 04:53:54,949 INFO screener: daily (backtest): fetching 31 tickers
+2027-01-02 04:53:56,094 INFO screener: daily (backtest) 31/31
+2027-01-02 04:53:57,105 INFO screener: earnings: coverage tw 87 us 126, new events 0, notify 0, SEC calls 126
+2027-01-02 04:53:58,155 INFO screener: notify result {'line': False, 'email': True}
+📋 今天要做的事
+（你還沒開始投入真錢：停損和下單先當練習，熟悉流程就好）
+⚠️ 接近停損，先不用動作：2476 鉅祥｜電子零組件業、BKE Buckle｜服飾零售
+   ↳ 為什麼：這只是預告；真的跌到停損線時會再通知你
+⚠️ 持股或追蹤清單有 5 則重大事件或負面新聞：花 2 分鐘看標題（在信件下方）
+   ↳ 為什麼：確認買它的理由有沒有改變；系統不會因為新聞自動賣出
+
+────────────
+⚠️ 接近停損：2476 鉅祥｜電子零組件業 目前 -12.5%（再跌約 2.5% 觸發）
+⚠️ 接近停損：BKE Buckle｜服飾零售 目前 -14.5%（再跌約 0.5% 觸發）
+
+台股：通過 14 檔
+美股：通過 3 檔
+ETF 前段班：通過 6 檔
+⚠️ 持股／追蹤清單的事件與負面新聞：
+  • 2603 長榮｜貨櫃航運：2026-12-28 重大訊息：公告本公司總經理異動
+  • 3526 凡甲｜連接器：2026-12-17 重大訊息：本公司辦理現金減資致債權人公告
+  • 8109 博大｜電子零組件業：2026-12-28 重大訊息：公告本公司代理發言人及財務主管異動
+  • MU 美光｜記憶體（DRAM、HBM、NAND）：2026-11-05 8-K 5.02 董事或高階主管異動
+  • USLM US Lime & Minerals｜石灰：2026-12-10 8-K 5.02 董事或高階主管異動
+
+🔍 資料品質提醒（詳見網站「條件說明」頁最上面）：
+  • 股價歷史不到 12 個月的代號：335 個（新上市或待補抓）
+
+網站：https://KalebChen0509.github.io/stock-screener/
