@@ -7,7 +7,7 @@
    - 只在 Mac 上有；GitHub 備援、命令列沒裝、超過每日上限、逾時或輸出看不懂 → 自動退回「標題合併」版本，不會漏通知。
    - 命令列只開放 WebSearch／WebFetch（--tools，唯讀）、不載入 MCP、不存對話，在空的暫存資料夾執行；
      新聞內容只當資料，輸出只當文字放進通知。NEWS_AI_MODEL 可指定模型（預設用訂閱的預設模型）。
-   - 每日上限：環境變數 NEWS_AI_MAX（預設 40 次／天），避免用光使用者跟 Claude 對話的額度。
+   - 每日上限：環境變數 NEWS_AI_MAX（預設 60 次／天），避免用光使用者跟 Claude 對話的額度。
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from .common import log
 
 AI_TIMEOUT = 240          # 秒：上網查幾則新聞通常 1～2 分鐘
-DEFAULT_MAX = 40
+DEFAULT_MAX = 60          # 1/2 從 40 調高：月初換股前檢查一次要約 12 次
 LINE_DETAILS = 3          # LINE 每則最多放幾點重點（Email 放完整版）
 _QUOTA_LOCK = threading.Lock()   # 讀內文會同時跑兩批
 _PROBLEM = ""             # 最近一次 AI 失敗的原因（給使用者看的一句話；成功就清空）

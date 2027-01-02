@@ -136,10 +136,19 @@ def main(argv=None):
         try:
             email = keychain("stock-sec", "email")
             sres = stock_news.run(HOME / "stock_news_state.json", now, PAGES, REPO,
-                                  sec_ua=f"stock-screener personal-research {email}" if email else None)
+                                  sec_ua=f"stock-screener personal-research {email}" if email else None,
+                                  sig=HOME / "news_signals.jsonl")
             msg.append(f"個股：新 {sres['new']}、重大寄出 {sres['major']}、彙整 {sres['digest']}")
         except Exception as e:  # noqa
             msg.append(f"個股失敗：{str(e)[:100]}")
+        try:                                            # 月初：換股前新聞檢查（獨立執行，要好幾分鐘，不擋盤中提醒）
+            from screener import news_signals
+            if news_signals.check_due(now, news_signals.load_checks(HOME / "news_checks.json"), rs.get("last_news_check")):
+                rs["last_news_check"] = now.tz_localize(None).strftime("%Y-%m-%d %H:%M:%S")
+                subprocess.Popen([sys.executable, str(Path(__file__).with_name("news_check.py"))], start_new_session=True)
+                msg.append("換股前檢查：開始")
+        except Exception as e:  # noqa
+            msg.append(f"換股前檢查失敗：{str(e)[:100]}")
         # 模擬投資帳本（私人倉庫）：每小時算一次（收盤後成交、週六早上寄週報）
         last_sim = rs.get("last_sim")
         if not last_sim or (now.tz_localize(None) - pd.Timestamp(last_sim)) >= pd.Timedelta(minutes=55):

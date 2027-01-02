@@ -1762,7 +1762,7 @@ async function renderAlertPanel(mkt, id) {
 // ---------------------------------------------------------------- 我的模擬（私人倉庫 stock-screener-private 的 sim/；權杖只存在這台裝置）
 const MS_REPO = () => store.get("vs_sim_repo", `${GH.owner}/stock-screener-private`);
 const MS_TOKEN = () => store.get("vs_sim_token", "");
-const MS_LINES = [["我的模擬", "我（自己買賣）", "--s1"], ["系統線", "系統（自動照策略）", "--s2"], ["全買 0050（每月 1 萬）", "對照：全買 0050", "--s3"], ["只買 ETF（每月 1 萬）", "對照：只買 ETF", "--s4"]];
+const MS_LINES = [["我的模擬", "我（自己買賣）", "--s1"], ["系統線", "系統（自動照策略）", "--s2"], ["系統線＋新聞否決", "系統＋新聞否決（觀察中）", "--s5"], ["全買 0050（每月 1 萬）", "對照：全買 0050", "--s3"], ["只買 ETF（每月 1 萬）", "對照：只買 ETF", "--s4"]];
 const b64dec = (s) => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 const b64enc = (s) => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(o); };
 async function msApi(path, { raw = false, method = "GET", body } = {}) {
@@ -1846,6 +1846,7 @@ async function renderMySim(refresh = false) {
         <div class="d">年化 ${x.xirr == null ? "–" : `<b class="${cls(x.xirr)}">${pc(x.xirr)}</b>`}｜最大跌 ${pc(x.mdd)}</div></div>`;
     }).join("")}</div>
       ${L["系統線"] && L["系統線"].note ? `<p class="hint">系統線：${esc(L["系統線"].note)}</p>` : ""}
+      ${L["系統線＋新聞否決"] ? `<p class="hint">新聞否決：${esc(L["系統線＋新聞否決"].note || "")}</p>` : ""}
       <p class="hint">金額單位：台幣；目前每條線都投入 ${fmt.ntd((L["我的模擬"] || {}).invested)}。報酬＝時間加權（扣掉每月入金的影響，可以跟基金比）；年化＝考慮每筆入金時點的內部報酬率，滿一個月才顯示。這是模擬，不是投資建議。</p>${refreshBtn}`;
     msChart(L);
     msLineCard(L);

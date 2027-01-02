@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd  # noqa: E402
 import requests  # noqa: E402
 
+from screener import news_signals as NS  # noqa: E402
 from screener import sim_book as SB  # noqa: E402
 from screener.common import log  # noqa: E402
 
@@ -171,6 +172,9 @@ def compute(cfg: dict, trades: list[dict]) -> dict:
     lines = {}
     sysb = SB.run_target_line("系統線", dec, px, days, start, m)
     lines["系統線"] = SB.summarize(sysb, px, names) | {"strategy": cfg["system_version"], "note": note}
+    vdec, vnotes = NS.apply_veto(dec, NS.load_checks(HOME / "news_checks.json"), tw_days)
+    lines["系統線＋新聞否決"] = SB.summarize(SB.run_target_line("系統線＋新聞否決", vdec, px, days, start, m), px, names) | {
+        "note": "跟系統線只差一條規則：月初檢查到嚴重利空的股票改買大盤 ETF。" + ("否決：" + "、".join(vnotes) if vnotes else "目前沒有否決任何股票，所以兩條線相同。")}
     status, good = SB.check_trades(trades, px)          # 網站送來的紀錄先檢查（格式、代號抓不到股價）
     myb, st2 = SB.run_my_line(good, px, days, start, m)
     status.update(st2)
@@ -187,7 +191,7 @@ def compute(cfg: dict, trades: list[dict]) -> dict:
 def email_text(res: dict) -> tuple[str, str]:
     L = res["lines"]
     rows = []
-    for k in ("我的模擬", "系統線", "全買 0050（每月 1 萬）", "只買 ETF（每月 1 萬）"):
+    for k in ("我的模擬", "系統線", "系統線＋新聞否決", "全買 0050（每月 1 萬）", "只買 ETF（每月 1 萬）"):
         x = L.get(k) or {}
         if x.get("empty") or not x:
             continue
